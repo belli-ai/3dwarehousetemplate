@@ -13,6 +13,12 @@ type ZoneBlockProps = {
   onClick: (zone: Zone) => void
 }
 
+// インテリアモード用のシンプルな色
+const INTERIOR_ZONE_COLORS = {
+  import: '#2D7A6B', // 緑（Import Area）
+  export: '#3B7BBF', // 青（Export Area）
+}
+
 export function ZoneBlock({
   zone,
   buildingPosition,
@@ -24,36 +30,53 @@ export function ZoneBlock({
   const [isHovered, setIsHovered] = useState(false)
   
   const isExterior = viewMode === 'exterior'
+  const isInterior = viewMode === 'interior'
 
-  // Create material for floor-style zone rendering
+  // インテリアモードでは import/export の主要エリアのみ表示
+  const isMainZone = zone.category === 'import' || zone.category === 'export'
+
+  // Create material for zone rendering
   const material = useMemo(() => {
-    // 外観モードでは完全不透明で表示
-    const opacity = isSelected ? 1.0 : isHovered ? 0.95 : 0.9
-    
-    return new MeshStandardMaterial({
-      color: zone.color,
-      transparent: false,
-      opacity,
-      roughness: 0.5,
-      metalness: 0.0,
-    })
-  }, [zone.color, isSelected, isHovered])
+    if (isExterior) {
+      const opacity = isSelected ? 1.0 : isHovered ? 0.95 : 0.9
+      return new MeshStandardMaterial({
+        color: zone.color,
+        transparent: false,
+        opacity,
+        roughness: 0.5,
+        metalness: 0.0,
+      })
+    } else {
+      // インテリアモードでは import/export の2色のみ
+      const color = zone.category === 'import' 
+        ? INTERIOR_ZONE_COLORS.import 
+        : INTERIOR_ZONE_COLORS.export
+      
+      return new MeshStandardMaterial({
+        color,
+        transparent: false,
+        roughness: 0.6,
+        metalness: 0.0,
+      })
+    }
+  }, [zone.color, zone.category, isSelected, isHovered, isExterior])
 
   // Position relative to building
   const [x, y, z] = zone.position
   const [bx, by, bz] = buildingPosition
   const [zoneWidth, , zoneDepth] = zone.size
 
-  // 床エリアとして表示 - 高さは0.3で固定（見やすいように）
-  const displayHeight = 0.3
+  // 床エリアとして表示
+  const displayHeight = isExterior ? 0.3 : 0.05
 
   const absolutePosition: [number, number, number] = [
     bx + x,
-    by + 0.2, // 床から少し浮かせる
+    by + (isExterior ? 0.2 : 0.03),
     bz + z,
   ]
 
-  if (!isExterior) return null // 外観モードでのみ表示
+  // インテリアモードでは主要エリア（import/export）のみ表示
+  if (isInterior && !isMainZone) return null
 
   return (
     <mesh
@@ -63,12 +86,16 @@ export function ZoneBlock({
       onPointerEnter={() => {
         setIsHovered(true)
         onHover(zone)
-        document.body.style.cursor = 'pointer'
+        if (isExterior) {
+          document.body.style.cursor = 'pointer'
+        }
       }}
       onPointerLeave={() => {
         setIsHovered(false)
         onHover(null)
-        document.body.style.cursor = 'default'
+        if (isExterior) {
+          document.body.style.cursor = 'default'
+        }
       }}
       onClick={(e) => {
         e.stopPropagation()

@@ -17,9 +17,9 @@ export function ULDContainer({
   const containerMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#9CA3AF',
-        roughness: 0.4,
-        metalness: 0.6,
+        color: '#E5E7EB', // 明るいシルバー
+        roughness: 0.3,
+        metalness: 0.7,
       }),
     []
   )
@@ -27,9 +27,9 @@ export function ULDContainer({
   const edgeMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#6B7280',
+        color: '#3B82F6', // 青いエッジ
         roughness: 0.3,
-        metalness: 0.7,
+        metalness: 0.6,
       }),
     []
   )
@@ -37,8 +37,8 @@ export function ULDContainer({
   const labelMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#1F2937',
-        roughness: 0.8,
+        color: '#1E40AF', // ダークブルー
+        roughness: 0.6,
       }),
     []
   )

@@ -9,13 +9,13 @@ type ForkliftProps = {
   color?: string
 }
 
-export function Forklift({ position, rotation = [0, 0, 0], color = '#F59E0B' }: ForkliftProps) {
+export function Forklift({ position, rotation = [0, 0, 0], color = '#FBBF24' }: ForkliftProps) {
   const bodyMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color,
-        roughness: 0.5,
-        metalness: 0.3,
+        color, // 明るい黄色
+        roughness: 0.3,
+        metalness: 0.4,
       }),
     [color]
   )
@@ -23,9 +23,9 @@ export function Forklift({ position, rotation = [0, 0, 0], color = '#F59E0B' }: 
   const metalMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#374151',
-        roughness: 0.4,
-        metalness: 0.6,
+        color: '#6B7280', // 明るいグレー
+        roughness: 0.3,
+        metalness: 0.7,
       }),
     []
   )
@@ -33,8 +33,8 @@ export function Forklift({ position, rotation = [0, 0, 0], color = '#F59E0B' }: 
   const wheelMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#1a1a1a',
-        roughness: 0.8,
+        color: '#374151',
+        roughness: 0.7,
       }),
     []
   )

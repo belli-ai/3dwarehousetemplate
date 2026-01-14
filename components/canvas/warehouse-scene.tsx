@@ -56,12 +56,20 @@ export function WarehouseScene() {
         </>
       ) : (
         <>
-          <ambientLight intensity={0.3} color="#FFF5E6" />
-          <directionalLight position={[0, 50, 0]} intensity={0.4} castShadow />
-          <pointLight position={[0, 14, 0]} intensity={2.0} distance={80} color="#FFF8E7" />
-          <pointLight position={[-50, 14, -30]} intensity={1.8} distance={60} color="#FFF8E7" />
-          <pointLight position={[50, 14, -30]} intensity={1.8} distance={60} color="#FFF8E7" />
-          <pointLight position={[180, 14, -20]} intensity={2.0} distance={60} color="#FFF8E7" />
+          {/* 明るい倉庫照明 */}
+          <ambientLight intensity={1.2} color="#FFFFFF" />
+          <directionalLight position={[0, 50, 0]} intensity={1.0} castShadow />
+          <hemisphereLight intensity={0.8} color="#FFFFFF" groundColor="#E5E7EB" />
+          {/* Building 8の照明 */}
+          <pointLight position={[0, 12, 0]} intensity={3.0} distance={150} color="#FFFFFF" />
+          <pointLight position={[-60, 12, 40]} intensity={2.5} distance={100} color="#FFFFFF" />
+          <pointLight position={[60, 12, 40]} intensity={2.5} distance={100} color="#FFFFFF" />
+          <pointLight position={[-60, 12, -40]} intensity={2.5} distance={100} color="#FFFFFF" />
+          <pointLight position={[60, 12, -40]} intensity={2.5} distance={100} color="#FFFFFF" />
+          {/* Building 7の照明 */}
+          <pointLight position={[220, 12, -20]} intensity={3.0} distance={120} color="#FFFFFF" />
+          <pointLight position={[200, 12, 20]} intensity={2.5} distance={80} color="#FFFFFF" />
+          <pointLight position={[240, 12, -50]} intensity={2.5} distance={80} color="#FFFFFF" />
         </>
       )}
       
@@ -108,14 +116,12 @@ export function WarehouseScene() {
         onClick={viewMode.enterBuilding}
       />
       
-      {/* Interior Zones */}
-      {isExterior && (
-        <InteriorZones
-          viewMode={viewMode.viewMode}
-          onZoneSelect={zoneSelection.selectZone}
-          selectedZoneId={zoneSelection.selectedZone?.id}
-        />
-      )}
+      {/* Interior Zones - 両方のモードで表示 */}
+      <InteriorZones
+        viewMode={viewMode.viewMode}
+        onZoneSelect={zoneSelection.selectZone}
+        selectedZoneId={zoneSelection.selectedZone?.id}
+      />
       
       {/* Interior structure and elements */}
       {isInterior && (

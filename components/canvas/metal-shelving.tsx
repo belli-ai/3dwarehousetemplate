@@ -22,9 +22,9 @@ export function MetalShelving({
   const postMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#B45309',
-        roughness: 0.6,
-        metalness: 0.4,
+        color: '#EA580C', // 明るいオレンジ
+        roughness: 0.4,
+        metalness: 0.5,
       }),
     []
   )
@@ -32,9 +32,9 @@ export function MetalShelving({
   const beamMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#D97706',
-        roughness: 0.5,
-        metalness: 0.3,
+        color: '#F97316', // 明るいオレンジ
+        roughness: 0.4,
+        metalness: 0.4,
       }),
     []
   )

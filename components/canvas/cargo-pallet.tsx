@@ -13,8 +13,8 @@ export function CargoPallet({ position, scale = 1, wrapped = true }: CargoPallet
   const palletMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#8B4513',
-        roughness: 0.9,
+        color: '#A16207', // 明るい木目色
+        roughness: 0.7,
       }),
     []
   )
@@ -22,8 +22,8 @@ export function CargoPallet({ position, scale = 1, wrapped = true }: CargoPallet
   const wrapMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#F5F5F5',
-        roughness: 0.4,
+        color: '#FFFFFF', // 白い梱包材
+        roughness: 0.3,
         metalness: 0.1,
       }),
     []
@@ -32,8 +32,9 @@ export function CargoPallet({ position, scale = 1, wrapped = true }: CargoPallet
   const strapMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#1E40AF',
+        color: '#2563EB', // 青いストラップ
         roughness: 0.3,
+        metalness: 0.2,
       }),
     []
   )

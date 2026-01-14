@@ -19,9 +19,9 @@ export function ConveyorBelt({
   const frameMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#4B5563',
-        roughness: 0.6,
-        metalness: 0.4,
+        color: '#22C55E', // 緑のフレーム
+        roughness: 0.4,
+        metalness: 0.5,
       }),
     []
   )
@@ -29,8 +29,8 @@ export function ConveyorBelt({
   const beltMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#1F2937',
-        roughness: 0.8,
+        color: '#374151', // ダークグレーのベルト
+        roughness: 0.7,
       }),
     []
   )
@@ -38,9 +38,9 @@ export function ConveyorBelt({
   const rollerMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: '#6B7280',
-        roughness: 0.4,
-        metalness: 0.5,
+        color: '#9CA3AF', // シルバーのローラー
+        roughness: 0.3,
+        metalness: 0.6,
       }),
     []
   )

@@ -63,15 +63,54 @@ export function InteriorZones({ viewMode, onZoneSelect, selectedZoneId }: Interi
         </group>
       ))}
       
-      {/* Zone boundaries for Building 8 */}
+      {/* Zone boundaries for Building 8 - 外観モードのみ */}
       {viewMode === 'exterior' && (
         <ZoneBoundaries buildingPosition={cargoBuilding8.position} />
+      )}
+      
+      {/* Interior mode: add floor boundary lines */}
+      {viewMode === 'interior' && (
+        <>
+          <FloorBoundaryLines buildingPosition={cargoBuilding8.position} />
+          <FloorBoundaryLines buildingPosition={cargoBuilding7.position} />
+        </>
       )}
     </group>
   )
 }
 
-// エリア間の境界線を描画
+// インテリアモード用の床境界線
+function FloorBoundaryLines({ buildingPosition }: { buildingPosition: [number, number, number] }) {
+  const [bx, , bz] = buildingPosition
+  
+  const lineMaterial = useMemo(() => {
+    return new MeshStandardMaterial({
+      color: '#FFD700', // 黄色のセーフティライン
+      emissive: '#FFD700',
+      emissiveIntensity: 0.3,
+      roughness: 0.3,
+    })
+  }, [])
+
+  // 主要な通路ラインを描画
+  return (
+    <group position={[bx, 0.02, bz]}>
+      {/* 中央通路 */}
+      <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} material={lineMaterial}>
+        <planeGeometry args={[2, 180]} />
+      </mesh>
+      {/* 横通路 */}
+      <mesh position={[0, 0, 40]} rotation={[-Math.PI / 2, 0, Math.PI / 2]} material={lineMaterial}>
+        <planeGeometry args={[2, 200]} />
+      </mesh>
+      <mesh position={[0, 0, -40]} rotation={[-Math.PI / 2, 0, Math.PI / 2]} material={lineMaterial}>
+        <planeGeometry args={[2, 200]} />
+      </mesh>
+    </group>
+  )
+}
+
+// エリア間の境界線を描画（外観モード用）
 function ZoneBoundaries({ buildingPosition }: { buildingPosition: [number, number, number] }) {
   const [bx, by, bz] = buildingPosition
   
