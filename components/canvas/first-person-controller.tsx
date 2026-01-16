@@ -24,6 +24,7 @@ export function FirstPersonController({ enabled }: FirstPersonControllerProps) {
   const previousMousePosition = useRef({ x: 0, y: 0 })
   const yaw = useRef(0) // 水平回転
   const pitch = useRef(0) // 垂直回転
+  const fov = useRef(60) // ズーム用FOV
 
   // 初期向きを設定
   useEffect(() => {
