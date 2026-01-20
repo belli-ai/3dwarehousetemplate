@@ -1,4 +1,4 @@
-export type ViewMode = 'exterior' | 'interior'
+export type ViewMode = 'airport' | 'exterior' | 'interior'
 
 export type ProblemAlert = {
   id: string

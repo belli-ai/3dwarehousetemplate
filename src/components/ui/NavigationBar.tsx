@@ -6,7 +6,7 @@
  */
 
 import { useState, useEffect } from 'react'
-import { Building2, Home, Map } from 'lucide-react'
+import { Building2, Home, Map, Plane } from 'lucide-react'
 import { useWarehouseContext } from '@/lib/contexts/warehouse-context'
 
 interface NavigationBarProps {
@@ -56,8 +56,10 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
     if (onViewChange) {
       onViewChange(view)
     } else {
-      // Switch between exterior and interior modes using the correct hook methods
-      if (view === 'warehouse') {
+      // Switch between airport, exterior, and interior modes
+      if (view === 'airport') {
+        viewMode.setAirport()
+      } else if (view === 'warehouse') {
         viewMode.setExterior()
       } else if (view === 'interior') {
         viewMode.setInterior('building8') // Default to building 8 interior
@@ -106,6 +108,18 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
             
             {/* View Navigation Buttons */}
             <div className="flex items-center gap-2">
+              <button
+                onClick={() => handleViewClick('airport')}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all ${
+                  activeView === 'airport'
+                    ? 'bg-[#3B82F6] text-white shadow-medium'
+                    : 'bg-white text-gray-700 hover:bg-gray-50 shadow-soft border border-gray-200'
+                }`}
+              >
+                <Plane className="w-4 h-4" />
+                <span>Airport</span>
+              </button>
+              
               <button
                 onClick={() => handleViewClick('warehouse')}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all ${

@@ -1,30 +1,37 @@
 'use client'
 
 /**
- * Main Application Page - Rachata Design Theme with Full Kousuke Functionality
- * Beautiful Rachata UI + Complete Kousuke warehouse features
+ * Main Application Page - Rachata Design Theme with Full Functionality
+ * Beautiful Rachata UI + Complete Warehouse (Kousuke) + Airport (Linus) features
  */
 
 import { NavigationBar } from '@/components/ui/NavigationBar'
-import { WarehouseProvider } from '@/lib/contexts/warehouse-context'
+import { WarehouseProvider, useWarehouseContext } from '@/lib/contexts/warehouse-context'
 import { WarehouseScene } from '@/components/canvas/warehouse-scene'
 import { WarehouseControls } from '@/components/ui/warehouse-controls'
 import { WarehouseLegend } from '@/components/ui/warehouse-legend'
 import { ZoneInfoPanel } from '@/components/ui/zone-info-panel'
+import { AirportScene } from '@/components/airport/AirportScene'
 
-export default function HomePage() {
+function MainContent() {
+  const { viewMode } = useWarehouseContext()
+  
   return (
-    <WarehouseProvider>
-      <main className="relative w-full min-h-screen overflow-hidden">
-        {/* Rachata Navigation Bar */}
-        <NavigationBar />
-        
-        {/* 3D Warehouse Scene - Full screen below navigation */}
-        <div className="absolute inset-0 pt-28 z-0">
+    <>
+      {/* Rachata Navigation Bar */}
+      <NavigationBar />
+      
+      {/* Conditionally render Airport or Warehouse Scene */}
+      <div className="absolute inset-0 pt-28 z-0">
+        {viewMode.viewMode === 'airport' ? (
+          <AirportScene />
+        ) : (
           <WarehouseScene />
-        </div>
-        
-        {/* Kousuke's UI Controls Overlay */}
+        )}
+      </div>
+      
+      {/* Kousuke's UI Controls - Only show in Warehouse views */}
+      {viewMode.viewMode !== 'airport' && (
         <div className="absolute inset-0 pt-28 z-10 pointer-events-none">
           {/* Warehouse Controls - Top Right (View modes, alerts) */}
           <div className="absolute top-4 right-4 pointer-events-auto">
@@ -41,6 +48,16 @@ export default function HomePage() {
             <ZoneInfoPanel />
           </div>
         </div>
+      )}
+    </>
+  )
+}
+
+export default function HomePage() {
+  return (
+    <WarehouseProvider>
+      <main className="relative w-full min-h-screen overflow-hidden">
+        <MainContent />
       </main>
     </WarehouseProvider>
   )

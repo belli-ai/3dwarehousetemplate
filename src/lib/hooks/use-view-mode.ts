@@ -4,8 +4,13 @@ import { useState, useCallback } from 'react'
 import type { ViewMode } from '@/lib/types'
 
 export function useViewMode() {
-  const [viewMode, setViewMode] = useState<ViewMode>('exterior')
+  const [viewMode, setViewMode] = useState<ViewMode>('airport')
   const [targetBuildingId, setTargetBuildingId] = useState<string | null>(null)
+
+  const setAirport = useCallback(() => {
+    setViewMode('airport')
+    setTargetBuildingId(null)
+  }, [])
 
   const setExterior = useCallback(() => {
     setViewMode('exterior')
@@ -26,6 +31,7 @@ export function useViewMode() {
     viewMode,
     targetBuildingId,
     setViewMode,
+    setAirport,
     setExterior,
     setInterior,
     enterBuilding,
