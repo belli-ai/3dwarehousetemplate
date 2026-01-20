@@ -1,10 +1,11 @@
 'use client'
 
-import { useRef, useState, useEffect, useMemo } from 'react'
+import { useRef, useState, useEffect, useMemo, useContext } from 'react'
 import { Html } from '@react-three/drei'
 import * as THREE from 'three'
 import type { Group } from 'three'
 import { useSelectedBuilding } from './Scene'
+import { AirportLoadingContext } from './AirportScene'
 
 // =============================================================================
 // RENDERING MODE FLAG
@@ -238,6 +239,7 @@ function shapesToBuildingData(shapes: ReturnType<typeof extractBuildingShapes>):
 
 function useLayoutBuildings(): BuildingData[] {
   const [buildings, setBuildings] = useState<BuildingData[]>([])
+  const { setAirportReady } = useContext(AirportLoadingContext)
 
   useEffect(() => {
     const img = new Image()
@@ -255,12 +257,23 @@ function useLayoutBuildings(): BuildingData[] {
         ctx.drawImage(img, 0, 0)
         const imageData = ctx.getImageData(0, 0, img.width, img.height)
         const shapes = extractBuildingShapes(imageData)
-        setBuildings(shapesToBuildingData(shapes))
+        const buildingData = shapesToBuildingData(shapes)
+        setBuildings(buildingData)
+        
+        // Signal that buildings are ready after a short delay for rendering
+        setTimeout(() => {
+          console.log('Buildings rendered, signaling ready')
+          setAirportReady()
+        }, 500)
       }
     }
     
-    img.onerror = () => console.error('Failed to load layout image')
-  }, [])
+    img.onerror = () => {
+      console.error('Failed to load layout image')
+      // Still signal ready even on error
+      setTimeout(() => setAirportReady(), 1000)
+    }
+  }, [setAirportReady])
 
   return buildings
 }
@@ -482,14 +495,54 @@ function createMergedBuildingGeometry(
 }
 
 function MergedBuildingsMesh({ regions, buildingType }: { regions: Array<BuildingRegion>; buildingType: BuildingType }) {
+  const [isHovered, setIsHovered] = useState(false)
   const colors = BUILDING_COLORS[buildingType]
   const geometry = useMemo(() => createMergedBuildingGeometry(regions, buildingType), [regions, buildingType])
   
+  // Get the warehouse context to switch views (only for warehouse buildings)
+  const warehouseContext = useContext(AirportLoadingContext)
+  
   if (!geometry) return null
   
+  const handleClick = () => {
+    if (buildingType === 'warehouse') {
+      // Switch to warehouse view when clicking red cargo buildings
+      console.log('Switching to warehouse view...')
+      // We need to access the view mode from the parent context
+      // For now, we'll dispatch a custom event
+      window.dispatchEvent(new CustomEvent('switchToWarehouse'))
+    }
+  }
+  
   return (
-    <mesh geometry={geometry} castShadow receiveShadow>
-      <meshStandardMaterial color={colors.base} flatShading />
+    <mesh 
+      geometry={geometry} 
+      castShadow 
+      receiveShadow
+      onPointerOver={(e) => {
+        if (buildingType === 'warehouse') {
+          e.stopPropagation()
+          setIsHovered(true)
+          document.body.style.cursor = 'pointer'
+        }
+      }}
+      onPointerOut={() => {
+        if (buildingType === 'warehouse') {
+          setIsHovered(false)
+          document.body.style.cursor = 'default'
+        }
+      }}
+      onClick={(e) => {
+        if (buildingType === 'warehouse') {
+          e.stopPropagation()
+          handleClick()
+        }
+      }}
+    >
+      <meshStandardMaterial 
+        color={isHovered && buildingType === 'warehouse' ? colors.hover : colors.base} 
+        flatShading 
+      />
     </mesh>
   )
 }

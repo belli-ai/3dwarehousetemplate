@@ -3,18 +3,31 @@
 /**
  * Main Application Page - Rachata Design Theme with Full Functionality
  * Beautiful Rachata UI + Complete Warehouse (Kousuke) + Airport (Linus) features
+ * All views have loading screens
  */
 
 import { NavigationBar } from '@/components/ui/NavigationBar'
 import { WarehouseProvider, useWarehouseContext } from '@/lib/contexts/warehouse-context'
-import { WarehouseScene } from '@/components/canvas/warehouse-scene'
+import { WarehouseSceneWrapper } from '@/components/canvas/warehouse-scene-wrapper'
 import { WarehouseControls } from '@/components/ui/warehouse-controls'
 import { WarehouseLegend } from '@/components/ui/warehouse-legend'
 import { ZoneInfoPanel } from '@/components/ui/zone-info-panel'
 import { AirportScene } from '@/components/airport/AirportScene'
+import { useEffect } from 'react'
 
 function MainContent() {
   const { viewMode } = useWarehouseContext()
+  
+  // Listen for custom event from airport buildings to switch to warehouse view
+  useEffect(() => {
+    const handleSwitchToWarehouse = () => {
+      console.log('Event received: Switching to warehouse view')
+      viewMode.setExterior()
+    }
+    
+    window.addEventListener('switchToWarehouse', handleSwitchToWarehouse)
+    return () => window.removeEventListener('switchToWarehouse', handleSwitchToWarehouse)
+  }, [viewMode])
   
   return (
     <>
@@ -26,7 +39,7 @@ function MainContent() {
         {viewMode.viewMode === 'airport' ? (
           <AirportScene />
         ) : (
-          <WarehouseScene />
+          <WarehouseSceneWrapper />
         )}
       </div>
       

@@ -9,6 +9,8 @@ import { Buildings, type BuildingData } from './Buildings'
 import { Roads } from './Roads'
 import { Runways } from './Runways'
 import { Concrete } from './Concrete'
+import { CargoTerminalMarkers } from './CargoMarkers'
+import { AirportPlane } from './AirportPlane'
 
 // Context for selected building state
 type SelectedBuildingContextType = {
@@ -424,11 +426,14 @@ function SceneContent() {
       {/* Buildings */}
       <Buildings />
 
-      {/* Animated plane moving between two points */}
-      <AnimatedPlane />
+      {/* Cargo Terminal Markers - matching Narita map */}
+      <CargoTerminalMarkers />
 
-      {/* Soft fog for depth - light blue/white */}
-      <fog attach="fog" args={['#c9e4f0', 120, 280]} />
+      {/* Animated plane - ANA Cargo style */}
+      <AirportPlane />
+
+      {/* Soft fog for depth - very light for clean look */}
+      <fog attach="fog" args={['#E8F4F8', 150, 300]} />
     </>
   )
 }
@@ -461,7 +466,7 @@ export function Scene() {
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.2,
         }}
-        style={{ background: '#119F00' }}
+        style={{ background: '#E8F4F8' }}
       >
         <Suspense fallback={null}>
           <SceneContent />

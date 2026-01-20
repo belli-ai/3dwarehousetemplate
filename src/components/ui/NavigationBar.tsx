@@ -6,8 +6,9 @@
  */
 
 import { useState, useEffect } from 'react'
-import { Building2, Home, Map, Plane } from 'lucide-react'
+import { Building2, Home, Map, Plane, Package } from 'lucide-react'
 import { useWarehouseContext } from '@/lib/contexts/warehouse-context'
+import { CargoTracking } from './CargoTracking'
 
 interface NavigationBarProps {
   currentView?: string
@@ -18,6 +19,7 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
   const { viewMode } = useWarehouseContext()
   const [currentDate, setCurrentDate] = useState('')
   const [currentTime, setCurrentTime] = useState('')
+  const [showCargoTracking, setShowCargoTracking] = useState(false)
   
   useEffect(() => {
     const updateDateTime = () => {
@@ -92,11 +94,7 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
               <div className="flex items-center gap-2">
                 {/* ANA Logo */}
                 <div className="relative">
-                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="40" height="40" rx="4" fill="#1E3A8A"/>
-                    <path d="M10 28L15 12H18L23 28H20L19 24H14L13 28H10ZM15 21H18L16.5 15.5L15 21Z" fill="white"/>
-                    <path d="M23 28V12H26L30 22V12H33V28H30L26 18V28H23Z" fill="white"/>
-                  </svg>
+                  <img src="/ana-logo.png" alt="ANA Logo" className="h-10 w-auto" />
                 </div>
                 <div>
                   <h1 className="text-lg font-bold text-gray-900 leading-none">
@@ -143,6 +141,15 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
                 <Home className="w-4 h-4" />
                 <span>Interior</span>
               </button>
+              
+              {/* Cargo Tracking Button */}
+              <button
+                onClick={() => setShowCargoTracking(true)}
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-medium hover:from-orange-600 hover:to-orange-700"
+              >
+                <Package className="w-4 h-4" />
+                <span>Cargo Tracking</span>
+              </button>
             </div>
             
             {/* Live Status Badge */}
@@ -156,6 +163,11 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
           </div>
         </div>
       </nav>
+      
+      {/* Cargo Tracking Modal */}
+      {showCargoTracking && (
+        <CargoTracking onClose={() => setShowCargoTracking(false)} />
+      )}
     </div>
   )
 }

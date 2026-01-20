@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
+import { Grid } from '@react-three/drei'
 import * as THREE from 'three'
 
 // Ground dimensions - MUST MATCH Buildings.tsx exactly
@@ -27,10 +28,29 @@ function Water() {
 export function Ground() {
   return (
     <group>
-      {/* Base green ground plane */}
-      <mesh position={[6, 0, -11]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      {/* Grid - same as warehouse view */}
+      <Grid
+        renderOrder={-1}
+        position={[6, 0, -11]}
+        infiniteGrid
+        cellSize={10}
+        cellThickness={0.3}
+        cellColor="#B0B0B0"
+        sectionSize={50}
+        sectionThickness={0.8}
+        sectionColor="#808080"
+        fadeDistance={500}
+        fadeStrength={1.5}
+      />
+
+      {/* Clean white/light gray base ground plane */}
+      <mesh position={[6, -0.1, -11]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[WORLD_WIDTH, WORLD_HEIGHT]} />
-        <meshStandardMaterial color="#119F00" />
+        <meshStandardMaterial 
+          color="#F0F0F0" 
+          metalness={0.1}
+          roughness={0.9}
+        />
       </mesh>
 
       {/* Water */}
