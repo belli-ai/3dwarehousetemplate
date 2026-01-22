@@ -10,6 +10,7 @@ import { InteriorZones } from './interior-zones'
 import { TruckYardArea } from './truck-yard'
 import { ViewModeController } from './view-mode-controller'
 import { FirstPersonController } from './first-person-controller'
+import { KeyboardControls } from './keyboard-controls'
 import { AlertSystem } from './alert-system'
 import { WarehouseInteriorElements } from './warehouse-interior-elements'
 import { WarehouseStructure } from './warehouse-structure'
@@ -28,7 +29,14 @@ export function WarehouseScene() {
     <Canvas
       camera={{ position: cameraPosition, fov: 50 }}
       shadows
-      gl={{ antialias: true }}
+      gl={{ 
+        antialias: true,
+        powerPreference: 'high-performance',
+        alpha: false,
+        stencil: false,
+      }}
+      dpr={[1, 1.5]}
+      performance={{ min: 0.5 }}
     >
       <ViewModeController
         viewMode={viewMode}
@@ -43,8 +51,8 @@ export function WarehouseScene() {
             position={[100, 250, 100]}
             intensity={1.0}
             castShadow
-            shadow-mapSize-width={4096}
-            shadow-mapSize-height={4096}
+            shadow-mapSize-width={1024}
+            shadow-mapSize-height={1024}
             shadow-camera-far={600}
             shadow-camera-left={-300}
             shadow-camera-right={300}
@@ -93,7 +101,7 @@ export function WarehouseScene() {
       )}
       
       {/* Ground plane */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[50, -0.1, 0]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[50, -0.5, 0]} receiveShadow>
         <planeGeometry args={[800, 600]} />
         <meshStandardMaterial color={isInterior ? '#D1D5DB' : '#F0F0F0'} />
       </mesh>
@@ -162,17 +170,20 @@ export function WarehouseScene() {
       
       {/* Camera Controls */}
       {isExterior && (
-        <OrbitControls
-          enablePan={true}
-          enableZoom={true}
-          enableRotate={true}
-          target={[50, 0, 0]}
-          minDistance={100}
-          maxDistance={600}
-          minPolarAngle={0}
-          maxPolarAngle={Math.PI / 2.2}
-          dampingFactor={0.05}
-        />
+        <>
+          <OrbitControls
+            enablePan={true}
+            enableZoom={true}
+            enableRotate={true}
+            target={[50, 0, 0]}
+            minDistance={100}
+            maxDistance={600}
+            minPolarAngle={0}
+            maxPolarAngle={Math.PI / 2.2}
+            dampingFactor={0.05}
+          />
+          <KeyboardControls enabled={true} />
+        </>
       )}
       
       {isInterior && <FirstPersonController enabled={true} />}

@@ -54,7 +54,7 @@ export function BuildingExterior({ building, viewMode, onClick }: BuildingExteri
       {/* 床 - 内部が見えるようにグレーの床 */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.05, 0]}
+        position={[0, 0.2, 0]}
         receiveShadow
       >
         <planeGeometry args={[width - 3, depth - 3]} />

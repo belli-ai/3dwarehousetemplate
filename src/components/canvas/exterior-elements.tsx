@@ -20,22 +20,16 @@ export function ExteriorElements({ viewMode }: ExteriorElementsProps) {
 
   return (
     <group>
-      {/* ===== トラック ===== */}
+      {/* ===== トラック (Optimized - reduced count) ===== */}
       <Truck position={[-80, 0, 107]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
-      <Truck position={[-60, 0, 107]} rotation={[0, Math.PI, 0]} color="#2563EB" />
       <Truck position={[-40, 0, 107]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
-      <Truck position={[-20, 0, 107]} rotation={[0, Math.PI, 0]} color="#2563EB" />
-      <Truck position={[20, 0, 107]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
+      <Truck position={[0, 0, 107]} rotation={[0, Math.PI, 0]} color="#2563EB" />
       <Truck position={[40, 0, 107]} rotation={[0, Math.PI, 0]} color="#2563EB" />
-      <Truck position={[60, 0, 107]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
-      <Truck position={[80, 0, 107]} rotation={[0, Math.PI, 0]} color="#2563EB" />
+      <Truck position={[80, 0, 107]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
       <Truck position={[20, 0, -107]} rotation={[0, 0, 0]} color="#1E3A5F" />
-      <Truck position={[50, 0, -107]} rotation={[0, 0, 0]} color="#2563EB" />
       <Truck position={[80, 0, -107]} rotation={[0, 0, 0]} color="#1E3A5F" />
-      <Truck position={[b7x - 30, 0, b7z + 82]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
-      <Truck position={[b7x - 10, 0, b7z + 82]} rotation={[0, Math.PI, 0]} color="#2563EB" />
-      <Truck position={[b7x + 10, 0, b7z + 82]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
-      <Truck position={[b7x + 30, 0, b7z + 82]} rotation={[0, Math.PI, 0]} color="#2563EB" />
+      <Truck position={[b7x - 20, 0, b7z + 82]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
+      <Truck position={[b7x + 20, 0, b7z + 82]} rotation={[0, Math.PI, 0]} color="#2563EB" />
 
       {/* ========================================== */}
       {/* IMPORT AREA - 棚メイン（自動ラック） */}

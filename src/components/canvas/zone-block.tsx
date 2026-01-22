@@ -71,7 +71,7 @@ export function ZoneBlock({
 
   const absolutePosition: [number, number, number] = [
     bx + x,
-    by + (isExterior ? 0.2 : 0.03),
+    by + (isExterior ? 0.35 : 0.3),
     bz + z,
   ]
 

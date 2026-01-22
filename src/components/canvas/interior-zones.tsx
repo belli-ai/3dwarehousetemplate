@@ -94,7 +94,7 @@ function FloorBoundaryLines({ buildingPosition }: { buildingPosition: [number, n
 
   // 主要な通路ラインを描画
   return (
-    <group position={[bx, 0.02, bz]}>
+    <group position={[bx, 0.35, bz]}>
       {/* 中央通路 */}
       <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} material={lineMaterial}>
         <planeGeometry args={[2, 180]} />

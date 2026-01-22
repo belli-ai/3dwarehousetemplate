@@ -31,15 +31,15 @@ export function WarehouseStructure({
   const floorMaterial = useMemo(() => createPolishedConcreteMaterial(), [])
 
   const ceilingHeight = height - 2
-  const numBeamsX = Math.floor(width / 20) + 1
-  const numBeamsZ = Math.floor(depth / 20) + 1
+  const numBeamsX = Math.floor(width / 30) + 1
+  const numBeamsZ = Math.floor(depth / 30) + 1
 
   return (
     <group position={buildingPosition}>
       {/* Polished concrete floor */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.05, 0]}
+        position={[0, 0.25, 0]}
         receiveShadow
         material={floorMaterial}
       >

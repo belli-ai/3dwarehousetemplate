@@ -49,7 +49,7 @@ export function AirportPlane() {
       
       {/* Nose cone - white */}
       <mesh castShadow position={[0, 0, 6.5]} rotation={[Math.PI / 2, 0, 0]}>
-        <coneGeometry args={[0.6, 1.5, 16]} />
+        <coneGeometry args={[0.6, 1.5, 8]} />
         <meshStandardMaterial color="#F5F5F5" metalness={0.7} roughness={0.2} />
       </mesh>
       
@@ -61,11 +61,11 @@ export function AirportPlane() {
       
       {/* Wing engines - green accents */}
       <mesh castShadow position={[-6, -0.8, 1]}>
-        <cylinderGeometry args={[0.6, 0.6, 1.5, 16]} />
+        <cylinderGeometry args={[0.6, 0.6, 1.5, 8]} />
         <meshStandardMaterial color="#2E7D32" metalness={0.4} roughness={0.5} />
       </mesh>
       <mesh castShadow position={[6, -0.8, 1]}>
-        <cylinderGeometry args={[0.6, 0.6, 1.5, 16]} />
+        <cylinderGeometry args={[0.6, 0.6, 1.5, 8]} />
         <meshStandardMaterial color="#2E7D32" metalness={0.4} roughness={0.5} />
       </mesh>
       
@@ -101,22 +101,22 @@ export function AirportPlane() {
         <meshStandardMaterial color="#1A237E" metalness={0.8} roughness={0.1} />
       </mesh>
       
-      {/* Landing gear - retracted position */}
+      {/* Landing gear - simplified */}
       {/* Front gear */}
       <mesh castShadow position={[0, -0.8, 2.5]}>
-        <cylinderGeometry args={[0.15, 0.15, 0.5, 8]} />
+        <cylinderGeometry args={[0.15, 0.15, 0.5, 6]} />
         <meshStandardMaterial color="#424242" metalness={0.6} roughness={0.7} />
       </mesh>
       
       {/* Rear gear - left */}
       <mesh castShadow position={[-0.8, -0.9, -1]}>
-        <cylinderGeometry args={[0.2, 0.2, 0.6, 8]} />
+        <cylinderGeometry args={[0.2, 0.2, 0.6, 6]} />
         <meshStandardMaterial color="#424242" metalness={0.6} roughness={0.7} />
       </mesh>
       
       {/* Rear gear - right */}
       <mesh castShadow position={[0.8, -0.9, -1]}>
-        <cylinderGeometry args={[0.2, 0.2, 0.6, 8]} />
+        <cylinderGeometry args={[0.2, 0.2, 0.6, 6]} />
         <meshStandardMaterial color="#424242" metalness={0.6} roughness={0.7} />
       </mesh>
     </group>
