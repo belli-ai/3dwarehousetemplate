@@ -1,6 +1,7 @@
 import type { PixelType, PixelGrid, BoundingBox } from './types'
 import type { BuildingData } from '@/components/airport/Buildings'
 import { SCENE_CONFIG, MATERIAL_COLORS } from './constants'
+import * as THREE from 'three'
 
 /**
  * Convert pixel coordinates to 3D world coordinates
@@ -125,19 +126,23 @@ export function generateBuildingsFromGrid(grid: PixelGrid): BuildingData[] {
 
     // Only include reasonably sized buildings
     if (width > 5 && depth > 5) {
+      const shape = new THREE.Shape()
+      shape.moveTo(-width / 2, -depth / 2)
+      shape.lineTo(width / 2, -depth / 2)
+      shape.lineTo(width / 2, depth / 2)
+      shape.lineTo(-width / 2, depth / 2)
+      shape.closePath()
+      
       buildings.push({
         id: `terminal-${index + 1}`,
         name: `Cargo Terminal ${index + 1}`,
         type: 'terminal',
-        x: center.x,
-        z: center.z,
-        width: Math.max(width, 10),
-        depth: Math.max(depth, 8),
+        shape,
         height: buildingYellowHeight,
-        color: MATERIAL_COLORS.buildingYellow,
+        position: [center.x, 0, center.z],
         capacity: Math.round(400 + Math.random() * 400),
-        currentLoad: Math.round(200 + Math.random() * 300),
-        status: ['active', 'loading', 'idle'][Math.floor(Math.random() * 3)] as BuildingData['status'],
+        occupancy: Math.round(200 + Math.random() * 300),
+        status: ['active', 'maintenance', 'idle'][Math.floor(Math.random() * 3)] as BuildingData['status'],
       })
     }
   })
@@ -158,19 +163,23 @@ export function generateBuildingsFromGrid(grid: PixelGrid): BuildingData[] {
 
     // Only include reasonably sized buildings
     if (width > 3 && depth > 3) {
+      const shape = new THREE.Shape()
+      shape.moveTo(-width / 2, -depth / 2)
+      shape.lineTo(width / 2, -depth / 2)
+      shape.lineTo(width / 2, depth / 2)
+      shape.lineTo(-width / 2, depth / 2)
+      shape.closePath()
+      
       buildings.push({
         id: `warehouse-${String.fromCharCode(65 + index)}`,
         name: `Warehouse ${String.fromCharCode(65 + index)}`,
         type: 'warehouse',
-        x: center.x,
-        z: center.z,
-        width: Math.max(width, 8),
-        depth: Math.max(depth, 6),
+        shape,
         height: buildingRedHeight,
-        color: MATERIAL_COLORS.buildingRed,
+        position: [center.x, 0, center.z],
         capacity: Math.round(200 + Math.random() * 300),
-        currentLoad: Math.round(100 + Math.random() * 200),
-        status: ['active', 'loading', 'idle'][Math.floor(Math.random() * 3)] as BuildingData['status'],
+        occupancy: Math.round(100 + Math.random() * 200),
+        status: ['active', 'maintenance', 'idle'][Math.floor(Math.random() * 3)] as BuildingData['status'],
       })
     }
   })

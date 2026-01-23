@@ -1,4 +1,5 @@
 import type { BuildingData } from '@/components/airport/Buildings'
+import * as THREE from 'three'
 
 // Layout JSON structure types
 type LayoutRunway = {
@@ -76,19 +77,25 @@ export function parseLayout(layout: LayoutJSON) {
         ? `terminal-${terminalIndex++}`
         : `warehouse-${String.fromCharCode(65 + warehouseIndex++)}`
 
+      const width = instance.size[0] * scale
+      const depth = instance.size[1] * scale
+      const shape = new THREE.Shape()
+      shape.moveTo(-width / 2, -depth / 2)
+      shape.lineTo(width / 2, -depth / 2)
+      shape.lineTo(width / 2, depth / 2)
+      shape.lineTo(-width / 2, depth / 2)
+      shape.closePath()
+      
       buildings.push({
         id,
         name: instance.name,
         type: isTerminal ? 'terminal' : 'warehouse',
-        x: instance.pos[0] * scale,
-        z: instance.pos[1] * scale,
-        width: instance.size[0] * scale,
-        depth: instance.size[1] * scale,
+        shape,
         height: instance.size[2] * scale,
-        color: group.color,
+        position: [instance.pos[0] * scale, 0, instance.pos[1] * scale],
         capacity: Math.round(instance.size[0] * instance.size[1] * 10 + Math.random() * 200),
-        currentLoad: Math.round(instance.size[0] * instance.size[1] * 5 + Math.random() * 150),
-        status: ['active', 'loading', 'idle'][Math.floor(Math.random() * 3)] as BuildingData['status'],
+        occupancy: Math.round(instance.size[0] * instance.size[1] * 5 + Math.random() * 150),
+        status: ['active', 'maintenance', 'idle'][Math.floor(Math.random() * 3)] as BuildingData['status'],
       })
     }
   }
