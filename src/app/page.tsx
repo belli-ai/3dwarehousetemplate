@@ -13,10 +13,34 @@ import { WarehouseControls } from '@/components/ui/warehouse-controls'
 import { WarehouseLegend } from '@/components/ui/warehouse-legend'
 import { ZoneInfoPanel } from '@/components/ui/zone-info-panel'
 import { AirportScene } from '@/components/airport/AirportScene'
+import { QuickAccessButtons } from '@/components/ui/QuickAccessButtons'
+import { UnifiedDetailPanel } from '@/components/ui/UnifiedDetailPanel'
+import { DataStatsOverlay } from '@/components/ui/DataStatsOverlay'
+import { FlightListPanel } from '@/components/ui/FlightListPanel'
+import { TruckListPanel } from '@/components/ui/TruckListPanel'
+import { ULDTrolleyListPanel } from '@/components/ui/ULDTrolleyListPanel'
+import { useCargoFlightStore } from '@/lib/stores/useCargoFlightStore'
+import { useTruckStore } from '@/lib/stores/truckStore'
+import { useUnifiedCargoStore } from '@/lib/stores/unifiedCargoStore'
+import { usePanelStore } from '@/lib/stores/panelStore'
 import { useEffect } from 'react'
 
 function MainContent() {
   const { viewMode } = useWarehouseContext()
+  const { selectedFlight, selectFlight, flights } = useCargoFlightStore()
+  const { selectedTruck, selectTruck, trucks } = useTruckStore()
+  const { selectedTrolley, selectTrolley, trolleys } = useUnifiedCargoStore()
+  const { currentPanel, closePanel, isOpen } = usePanelStore()
+
+  // Get flight data for list panels
+  const arrivalFlights = flights.filter(
+    f => f.status === 'INBOUND' || f.status === 'ARRIVED' || f.status === 'UNLOADING'
+  )
+  const departureFlights = flights.filter(
+    f => f.status === 'LOADING' || (f.status !== 'INBOUND' && f.status !== 'ARRIVED' && f.status !== 'UNLOADING' && f.status !== 'DEPARTED')
+  )
+  const activeTrucks = trucks.filter(t => t.status !== 'gone')
+  const activeTrolleys = trolleys.filter(t => t.status !== 'gone')
   
   // Listen for custom event from airport buildings to switch to warehouse view
   useEffect(() => {
@@ -35,29 +59,69 @@ function MainContent() {
       <NavigationBar />
       
       {/* Conditionally render Airport or Warehouse Scene */}
-      <div className="absolute inset-0 pt-28 z-0">
+      <div className="absolute inset-0 pt-16 z-0">
         {viewMode.viewMode === 'airport' ? (
           <AirportScene />
         ) : (
           <WarehouseSceneWrapper />
         )}
       </div>
+
+      {/* Quick Access Buttons - Always visible on ALL pages */}
+      <QuickAccessButtons />
+
+      {/* Data Stats Overlay - Live operational metrics */}
+      <DataStatsOverlay />
+
+      {/* UNIFIED DETAIL PANEL - Shows flight, truck, or ULD details in one panel */}
+      <UnifiedDetailPanel />
+
+      {/* Flight List Panels */}
+      {isOpen('flight-list-arrivals') && (
+        <FlightListPanel
+          title="Arrival Flights"
+          flights={arrivalFlights}
+          onClose={closePanel}
+        />
+      )}
+      {isOpen('flight-list-departures') && (
+        <FlightListPanel
+          title="Departure Flights"
+          flights={departureFlights}
+          onClose={closePanel}
+        />
+      )}
+
+      {/* Truck List Panel */}
+      {isOpen('truck-list') && (
+        <TruckListPanel
+          trucks={activeTrucks}
+          onClose={closePanel}
+        />
+      )}
+
+      {/* ULD List Panel */}
+      {isOpen('uld-list') && (
+        <ULDTrolleyListPanel
+          trolleys={activeTrolleys}
+          onClose={closePanel}
+        />
+      )}
       
       {/* Kousuke's UI Controls - Only show in Warehouse views */}
       {viewMode.viewMode !== 'airport' && (
-        <div className="absolute inset-0 pt-28 z-10 pointer-events-none">
-          {/* Warehouse Controls - Top Right (View modes, alerts) */}
-          <div className="absolute top-4 right-4 pointer-events-auto">
+        <div className="absolute inset-0 z-50 pointer-events-none">
+          {/* Bottom Bar - Legend and Alert Button aligned with Quick Access */}
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-auto z-50 flex items-center gap-3">
+            {/* Legend - Horizontal */}
+            <WarehouseLegend />
+            
+            {/* Alert Button */}
             <WarehouseControls />
           </div>
           
-          {/* Legend - Bottom Left */}
-          <div className="absolute bottom-4 left-4 pointer-events-auto">
-            <WarehouseLegend />
-          </div>
-          
           {/* Zone Info Panel - Bottom Right (Shows details when clicking zones) */}
-          <div className="absolute bottom-4 right-4 pointer-events-auto">
+          <div className="absolute bottom-4 right-4 pointer-events-auto z-50">
             <ZoneInfoPanel />
           </div>
         </div>

@@ -14,17 +14,17 @@ interface CargoTrackingProps {
   onClose: () => void
 }
 
-const STATUS_CONFIG: Record<CargoStatus, { label: string; color: string; icon: string }> = {
-  'arriving': { label: 'Arriving', color: 'bg-blue-500', icon: '✈️' },
-  'unloading-plane': { label: 'Unloading', color: 'bg-blue-400', icon: '📦' },
-  'customs-import': { label: 'Import Customs', color: 'bg-purple-500', icon: '🛃' },
-  'in-warehouse': { label: 'In Warehouse', color: 'bg-green-500', icon: '🏢' },
-  'customs-export': { label: 'Export Customs', color: 'bg-purple-500', icon: '🛃' },
-  'loading-truck': { label: 'Loading Truck', color: 'bg-orange-500', icon: '🚚' },
-  'in-transit-truck': { label: 'In Transit', color: 'bg-yellow-500', icon: '🚛' },
-  'delivered': { label: 'Delivered', color: 'bg-green-600', icon: '✅' },
-  'loading-plane': { label: 'Loading Plane', color: 'bg-indigo-500', icon: '✈️' },
-  'departed': { label: 'Departed', color: 'bg-gray-500', icon: '🛫' },
+const STATUS_CONFIG: Record<CargoStatus, { label: string; color: string }> = {
+  'arriving': { label: 'Arriving', color: 'bg-blue-500' },
+  'unloading-plane': { label: 'Unloading', color: 'bg-blue-400' },
+  'customs-import': { label: 'Import Customs', color: 'bg-blue-600' },
+  'in-warehouse': { label: 'In Warehouse', color: 'bg-blue-500' },
+  'customs-export': { label: 'Export Customs', color: 'bg-blue-600' },
+  'loading-truck': { label: 'Loading Truck', color: 'bg-blue-400' },
+  'in-transit-truck': { label: 'In Transit', color: 'bg-blue-500' },
+  'delivered': { label: 'Delivered', color: 'bg-gray-600' },
+  'loading-plane': { label: 'Loading Plane', color: 'bg-blue-400' },
+  'departed': { label: 'Departed', color: 'bg-gray-500' },
 }
 
 const PRIORITY_COLORS = {
@@ -34,10 +34,12 @@ const PRIORITY_COLORS = {
   low: 'text-gray-500',
 }
 
+type ProcessStep = 'all' | 'arriving' | 'customs' | 'warehouse' | 'transit' | 'completed'
+
 export function CargoTracking({ onClose }: CargoTrackingProps) {
   const { packages, getStats, isSimulating, startSimulation } = useCargoStore()
   const [searchTerm, setSearchTerm] = useState('')
-  const [statusFilter, setStatusFilter] = useState<CargoStatus | 'all'>('all')
+  const [processStep, setProcessStep] = useState<ProcessStep>('all')
   const [selectedPackage, setSelectedPackage] = useState<Package | null>(null)
   
   const stats = getStats()
@@ -50,7 +52,7 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
     }
   }, [isSimulating, startSimulation])
   
-  // Filter packages
+  // Filter packages by process step
   const filteredPackages = packageList.filter(pkg => {
     const matchesSearch = searchTerm === '' || 
       pkg.awb.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -59,9 +61,20 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
       pkg.origin.toLowerCase().includes(searchTerm.toLowerCase()) ||
       pkg.destination.toLowerCase().includes(searchTerm.toLowerCase())
     
-    const matchesStatus = statusFilter === 'all' || pkg.status === statusFilter
+    let matchesStep = true
+    if (processStep === 'arriving') {
+      matchesStep = pkg.status === 'arriving' || pkg.status === 'unloading-plane'
+    } else if (processStep === 'customs') {
+      matchesStep = pkg.status === 'customs-import' || pkg.status === 'customs-export'
+    } else if (processStep === 'warehouse') {
+      matchesStep = pkg.status === 'in-warehouse'
+    } else if (processStep === 'transit') {
+      matchesStep = pkg.status === 'loading-truck' || pkg.status === 'in-transit-truck' || pkg.status === 'loading-plane'
+    } else if (processStep === 'completed') {
+      matchesStep = pkg.status === 'delivered' || pkg.status === 'departed'
+    }
     
-    return matchesSearch && matchesStatus
+    return matchesSearch && matchesStep
   })
   
   return (
@@ -82,37 +95,78 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
         </div>
         
         {/* Stats Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 bg-gray-50 border-b">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-gray-50 border-b">
           <StatCard
             icon={<PackageIcon className="w-6 h-6 text-blue-600" />}
             label="Total Packages"
             value={stats.totalPackages}
-            color="blue"
           />
           <StatCard
-            icon={<TrendingDown className="w-6 h-6 text-green-600" />}
+            icon={<TrendingDown className="w-6 h-6 text-blue-600" />}
             label="Inbound Today"
             value={stats.inboundToday}
-            color="green"
           />
           <StatCard
-            icon={<TrendingUp className="w-6 h-6 text-orange-600" />}
+            icon={<TrendingUp className="w-6 h-6 text-blue-600" />}
             label="Outbound Today"
             value={stats.outboundToday}
-            color="orange"
           />
           <StatCard
-            icon={<Warehouse className="w-6 h-6 text-purple-600" />}
+            icon={<Warehouse className="w-6 h-6 text-blue-600" />}
             label="In Warehouse"
             value={stats.inWarehouse}
-            color="purple"
           />
         </div>
         
-        {/* Filters */}
+        {/* Process Step Tabs - CLICKABLE */}
+        <div className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 border-b">
+          <h3 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
+            <Filter className="w-4 h-4" />
+            <span>Filter by Process Step</span>
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+            <StageCard
+              stage="All"
+              count={packageList.length}
+              isActive={processStep === 'all'}
+              onClick={() => setProcessStep('all')}
+            />
+            <StageCard
+              stage="Arriving"
+              count={packageList.filter(p => p.status === 'arriving' || p.status === 'unloading-plane').length}
+              isActive={processStep === 'arriving'}
+              onClick={() => setProcessStep('arriving')}
+            />
+            <StageCard
+              stage="Customs"
+              count={packageList.filter(p => p.status === 'customs-import' || p.status === 'customs-export').length}
+              isActive={processStep === 'customs'}
+              onClick={() => setProcessStep('customs')}
+            />
+            <StageCard
+              stage="Warehouse"
+              count={packageList.filter(p => p.status === 'in-warehouse').length}
+              isActive={processStep === 'warehouse'}
+              onClick={() => setProcessStep('warehouse')}
+            />
+            <StageCard
+              stage="Transit"
+              count={packageList.filter(p => p.status === 'loading-truck' || p.status === 'in-transit-truck' || p.status === 'loading-plane').length}
+              isActive={processStep === 'transit'}
+              onClick={() => setProcessStep('transit')}
+            />
+            <StageCard
+              stage="Completed"
+              count={packageList.filter(p => p.status === 'delivered' || p.status === 'departed').length}
+              isActive={processStep === 'completed'}
+              onClick={() => setProcessStep('completed')}
+            />
+          </div>
+        </div>
+        
+        {/* Search Filter */}
         <div className="p-6 border-b bg-white">
-          <div className="flex flex-col md:flex-row gap-4">
-            {/* Search */}
+          <div className="flex items-center gap-4">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
               <input
@@ -120,23 +174,11 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
                 placeholder="Search by AWB, shipper, consignee, or location..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ana-blue focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
-            
-            {/* Status Filter */}
-            <div className="relative">
-              <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <select
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value as CargoStatus | 'all')}
-                className="pl-10 pr-8 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ana-blue focus:border-transparent appearance-none bg-white min-w-[200px]"
-              >
-                <option value="all">All Status</option>
-                {Object.entries(STATUS_CONFIG).map(([status, config]) => (
-                  <option key={status} value={status}>{config.label}</option>
-                ))}
-              </select>
+            <div className="text-sm text-gray-600">
+              Showing <span className="font-semibold text-blue-600">{filteredPackages.length}</span> packages
             </div>
           </div>
         </div>
@@ -206,11 +248,11 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
   )
 }
 
-function StatCard({ icon, label, value, color }: { icon: React.ReactNode; label: string; value: number; color: string }) {
+function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
     <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
       <div className="flex items-center gap-3">
-        <div className={`p-2 rounded-lg bg-${color}-50`}>
+        <div className="p-2 rounded-lg bg-blue-50">
           {icon}
         </div>
         <div>
@@ -219,6 +261,35 @@ function StatCard({ icon, label, value, color }: { icon: React.ReactNode; label:
         </div>
       </div>
     </div>
+  )
+}
+
+function StageCard({ 
+  stage, 
+  count, 
+  isActive, 
+  onClick 
+}: { 
+  stage: string; 
+  count: number; 
+  isActive?: boolean; 
+  onClick?: () => void 
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex items-center justify-between px-3 py-2 rounded-lg transition-all duration-200 ${
+        isActive ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-gray-700 hover:bg-gray-100'
+      } border border-gray-200`}
+    >
+      <span className="text-xs font-semibold">{stage}</span>
+      <p className={`text-2xl font-bold ${isActive ? 'text-white' : 'text-gray-900'}`}>
+        {count}
+      </p>
+      <p className={`text-xs ${isActive ? 'text-blue-100' : 'text-gray-500'}`}>
+        packages
+      </p>
+    </button>
   )
 }
 

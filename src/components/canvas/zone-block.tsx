@@ -48,15 +48,18 @@ export function ZoneBlock({
       })
     } else {
       // インテリアモードでは import/export の2色のみ
+      // INVISIBLE but still clickable to prevent z-fighting with warehouse floor
       const color = zone.category === 'import' 
         ? INTERIOR_ZONE_COLORS.import 
         : INTERIOR_ZONE_COLORS.export
       
       return new MeshStandardMaterial({
         color,
-        transparent: false,
+        transparent: true,
+        opacity: 0, // Invisible to prevent clipping
         roughness: 0.6,
         metalness: 0.0,
+        colorWrite: false, // Don't write color but still process raycasts
       })
     }
   }, [zone.color, zone.category, isSelected, isHovered, isExterior])
@@ -75,9 +78,9 @@ export function ZoneBlock({
     bz + z,
   ]
 
-  // インテリアモードでは主要エリア（import/export）のみ表示
-  if (isInterior && !isMainZone) return null
-
+  // インテリアモードでは全てのゾーンをレンダリングするが、見た目を調整
+  // Main zones (import/export) are invisible, sub-areas are visible for clicking
+  
   return (
     <mesh
       position={absolutePosition}
@@ -86,16 +89,12 @@ export function ZoneBlock({
       onPointerEnter={() => {
         setIsHovered(true)
         onHover(zone)
-        if (isExterior) {
-          document.body.style.cursor = 'pointer'
-        }
+        document.body.style.cursor = 'pointer'
       }}
       onPointerLeave={() => {
         setIsHovered(false)
         onHover(null)
-        if (isExterior) {
-          document.body.style.cursor = 'default'
-        }
+        document.body.style.cursor = 'default'
       }}
       onClick={(e) => {
         e.stopPropagation()

@@ -4,40 +4,11 @@ import { useWarehouseContext } from '@/lib/contexts/warehouse-context'
 
 export function WarehouseControls() {
   const { viewMode, alerts } = useWarehouseContext()
-  const { viewMode: mode, setExterior, setInterior } = viewMode
+  const { viewMode: mode } = viewMode
 
   return (
     <div className="flex items-center gap-2 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-lg">
-      {/* View Mode Buttons */}
-      <div className="flex gap-1">
-        <button
-          onClick={setExterior}
-          className={`px-3 py-1.5 rounded text-sm font-medium transition-all ${
-            mode === 'exterior'
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-          }`}
-        >
-          Isometric
-        </button>
-        <button
-          onClick={() => setInterior()}
-          className={`px-3 py-1.5 rounded text-sm font-medium transition-all ${
-            mode === 'interior'
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-          }`}
-        >
-          Interior
-        </button>
-      </div>
-      
-      {/* Divider */}
-      {mode === 'exterior' && (
-        <div className="w-px h-6 bg-gray-300" />
-      )}
-      
-      {/* Alert Toggle */}
+      {/* Alert Toggle - Only show in exterior mode */}
       {mode === 'exterior' && (
         <button
           onClick={alerts.toggleAlerts}

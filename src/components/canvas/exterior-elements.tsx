@@ -5,14 +5,19 @@ import { Forklift } from './forklift'
 import { CargoPallet } from './cargo-pallet'
 import { MetalShelving } from './metal-shelving'
 import { ConveyorBelt } from './conveyor-belt'
+import { SimulatedTrucks } from './simulated-trucks'
+import { SimulatedULDTrolleys } from './simulated-uld-trolleys'
+import { VehicleCountLabels } from './vehicle-count-labels'
 import { cargoBuilding7 } from '@/lib/warehouse-data'
 import type { ViewMode } from '@/lib/types'
 
 type ExteriorElementsProps = {
   viewMode: ViewMode
+  onShowTrucks?: () => void
+  onShowTrolleys?: () => void
 }
 
-export function ExteriorElements({ viewMode }: ExteriorElementsProps) {
+export function ExteriorElements({ viewMode, onShowTrucks, onShowTrolleys }: ExteriorElementsProps) {
   if (viewMode !== 'exterior') return null
 
   const b7x = cargoBuilding7.position[0]
@@ -20,16 +25,16 @@ export function ExteriorElements({ viewMode }: ExteriorElementsProps) {
 
   return (
     <group>
-      {/* ===== トラック (Optimized - reduced count) ===== */}
-      <Truck position={[-80, 0, 107]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
-      <Truck position={[-40, 0, 107]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
-      <Truck position={[0, 0, 107]} rotation={[0, Math.PI, 0]} color="#2563EB" />
-      <Truck position={[40, 0, 107]} rotation={[0, Math.PI, 0]} color="#2563EB" />
-      <Truck position={[80, 0, 107]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
-      <Truck position={[20, 0, -107]} rotation={[0, 0, 0]} color="#1E3A5F" />
-      <Truck position={[80, 0, -107]} rotation={[0, 0, 0]} color="#1E3A5F" />
-      <Truck position={[b7x - 20, 0, b7z + 82]} rotation={[0, Math.PI, 0]} color="#1E3A5F" />
-      <Truck position={[b7x + 20, 0, b7z + 82]} rotation={[0, Math.PI, 0]} color="#2563EB" />
+      {/* ===== Simulated Trucks (Dynamic - appearing/disappearing with cargo) ===== */}
+      <SimulatedTrucks />
+
+      {/* ===== ULD Trolleys near CHS 7 Build-up Area (Dynamic - appearing/disappearing) ===== */}
+      <SimulatedULDTrolleys />
+
+      {/* ===== Floating Labels for Vehicle Counts ===== */}
+      {onShowTrucks && onShowTrolleys && (
+        <VehicleCountLabels onShowTrucks={onShowTrucks} onShowTrolleys={onShowTrolleys} />
+      )}
 
       {/* ========================================== */}
       {/* IMPORT AREA - 棚メイン（自動ラック） */}

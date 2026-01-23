@@ -71,22 +71,8 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
   
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
-      {/* Date and Time Bar */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-[1920px] mx-auto px-6 py-2">
-          <div className="flex items-center justify-end gap-6">
-            <div className="text-right">
-              <div className="text-sm text-gray-900">{currentDate}</div>
-            </div>
-            <div className="text-right">
-              <div className="text-lg font-bold text-gray-900 font-mono">{currentTime}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      
       {/* Main Navigation Bar */}
-      <nav className="glass-strong shadow-medium">
+      <nav className="glass-strong shadow-medium border-b border-gray-200 bg-white">
         <div className="max-w-[1920px] mx-auto px-6 py-3">
           <div className="flex items-center justify-between">
             {/* Logo Section */}
@@ -106,7 +92,7 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
                   <img src="/ana-logo.png" alt="ANA Logo" className="h-10 w-auto" />
                 </div>
                 <div>
-                  <h1 className="text-lg font-bold text-gray-900 leading-none">
+                  <h1 className="text-lg font-semibold text-gray-900 leading-none">
                     ANA 3D Cargo Management System
                   </h1>
                 </div>
@@ -154,19 +140,31 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
               {/* Cargo Tracking Button */}
               <button
                 onClick={() => setShowCargoTracking(true)}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-medium hover:from-orange-600 hover:to-orange-700"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-medium hover:from-blue-700 hover:to-blue-800"
               >
                 <Package className="w-4 h-4" />
                 <span>Cargo Tracking</span>
               </button>
             </div>
             
-            {/* Live Status Badge */}
-            <div className="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-lg shadow-soft border border-gray-200">
-              <div className="w-2 h-2 bg-green-500 rounded-full status-dot"></div>
+            {/* Live Status Badge with Date/Time */}
+            <div className="flex items-center gap-3">
+              {/* Date and Time */}
               <div className="text-right">
-                <div className="text-xs text-gray-500 leading-none mb-0.5">Live Status</div>
-                <div className="text-sm font-bold text-green-600 leading-none">Operational</div>
+                <div className="text-xs text-gray-500 leading-none mb-1">{currentDate}</div>
+                <div className="text-sm font-semibold text-gray-900 font-mono leading-none">{currentTime}</div>
+              </div>
+              
+              {/* Divider */}
+              <div className="w-px h-10 bg-gray-300" />
+              
+              {/* Live Status */}
+              <div className="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-lg shadow-soft border border-gray-200">
+                <div className="w-2 h-2 bg-green-500 rounded-full status-dot"></div>
+                <div className="text-right">
+                  <div className="text-xs text-gray-500 leading-none mb-0.5">Live Status</div>
+                  <div className="text-sm font-semibold text-green-600 leading-none">Operational</div>
+                </div>
               </div>
             </div>
           </div>

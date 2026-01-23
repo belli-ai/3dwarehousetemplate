@@ -8,6 +8,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import { WarehouseScene } from './warehouse-scene'
 import { LoadingScreen } from '@/components/ui/LoadingScreen'
+import { usePanelStore } from '@/lib/stores/panelStore'
 
 const WAREHOUSE_LOADING_STEPS = [
   { threshold: 30, label: 'Loading warehouse layout...' },
@@ -18,6 +19,23 @@ const WAREHOUSE_LOADING_STEPS = [
 export function WarehouseSceneWrapper() {
   const [isReady, setIsReady] = useState(false)
   const [progress, setProgress] = useState(0)
+  const { setPanel, closePanel, isOpen } = usePanelStore()
+
+  const handleShowTrucks = () => {
+    if (isOpen('truck-list')) {
+      closePanel()
+    } else {
+      setPanel('truck-list')
+    }
+  }
+
+  const handleShowTrolleys = () => {
+    if (isOpen('uld-list')) {
+      closePanel()
+    } else {
+      setPanel('uld-list')
+    }
+  }
 
   useEffect(() => {
     // Faster loading for warehouse since it's already optimized
@@ -47,8 +65,15 @@ export function WarehouseSceneWrapper() {
   }
 
   return (
-    <Suspense fallback={<LoadingScreen title="Loading Warehouse View" progress={50} steps={WAREHOUSE_LOADING_STEPS} />}>
-      <WarehouseScene />
-    </Suspense>
+    <>
+      <Suspense fallback={<LoadingScreen title="Loading Warehouse View" progress={50} steps={WAREHOUSE_LOADING_STEPS} />}>
+        <WarehouseScene 
+          onShowTrucks={handleShowTrucks}
+          onShowTrolleys={handleShowTrolleys}
+        />
+      </Suspense>
+      
+      {/* Panels are now rendered globally at app level - no duplicates needed here */}
+    </>
   )
 }

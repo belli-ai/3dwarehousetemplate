@@ -17,7 +17,12 @@ import { WarehouseStructure } from './warehouse-structure'
 import { ExteriorElements } from './exterior-elements'
 import { cargoBuilding8, cargoBuilding7, truckYards } from '@/lib/warehouse-data'
 
-export function WarehouseScene() {
+interface WarehouseSceneProps {
+  onShowTrucks?: () => void
+  onShowTrolleys?: () => void
+}
+
+export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneProps = {}) {
   const { viewMode, zoneSelection, alerts } = useWarehouseContext()
   const isExterior = viewMode.viewMode === 'exterior'
   const isInterior = viewMode.viewMode === 'interior'
@@ -37,7 +42,11 @@ export function WarehouseScene() {
       }}
       dpr={[1, 1.5]}
       performance={{ min: 0.5 }}
+      style={{ background: '#FAFAFA' }}
     >
+      {/* Explicit background color */}
+      <color attach="background" args={['#FAFAFA']} />
+      
       <ViewModeController
         viewMode={viewMode}
         targetBuildingId={viewMode.targetBuildingId}
@@ -81,7 +90,8 @@ export function WarehouseScene() {
         </>
       )}
       
-      {isExterior && <Environment preset="city" />}
+      {/* Environment for reflections - but don't use as background */}
+      {isExterior && <Environment preset="city" background={false} />}
       
       {/* Ground grid */}
       {isExterior && (
@@ -100,9 +110,9 @@ export function WarehouseScene() {
         />
       )}
       
-      {/* Ground plane */}
+      {/* Ground plane - extended to cover all elements including far roads */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[50, -0.5, 0]} receiveShadow>
-        <planeGeometry args={[800, 600]} />
+        <planeGeometry args={[1200, 1000]} />
         <meshStandardMaterial color={isInterior ? '#D1D5DB' : '#F0F0F0'} />
       </mesh>
       
@@ -158,7 +168,11 @@ export function WarehouseScene() {
       )}
       
       {/* Exterior Elements - trucks, forklifts, cargo */}
-      <ExteriorElements viewMode={viewMode.viewMode} />
+      <ExteriorElements 
+        viewMode={viewMode.viewMode}
+        onShowTrucks={onShowTrucks}
+        onShowTrolleys={onShowTrolleys}
+      />
 
       {/* Alert System */}
       {isExterior && (

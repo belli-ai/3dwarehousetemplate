@@ -10,7 +10,9 @@ import { Roads } from './Roads'
 import { Runways } from './Runways'
 import { Concrete } from './Concrete'
 import { CargoTerminalMarkers } from './CargoMarkers'
-import { AirportPlane } from './AirportPlane'
+import { CargoFlightPlanes } from './CargoFlightPlanes'
+import { FlightLabels } from './FlightLabels'
+import { usePanelStore } from '@/lib/stores/panelStore'
 
 // Context for selected building state
 type SelectedBuildingContextType = {
@@ -152,7 +154,12 @@ function AnimatedPlane() {
   )
 }
 
-function SceneContent() {
+interface SceneContentProps {
+  onShowArrivals: () => void
+  onShowDepartures: () => void
+}
+
+function SceneContent({ onShowArrivals, onShowDepartures }: SceneContentProps) {
   return (
     <>
       {/* Camera positioned for a nice isometric-ish view */}
@@ -219,8 +226,11 @@ function SceneContent() {
       {/* Cargo Terminal Markers - matching Narita map */}
       <CargoTerminalMarkers />
 
-      {/* Animated plane - ANA Cargo style */}
-      <AirportPlane />
+      {/* Dynamic Cargo Flight Planes */}
+      <CargoFlightPlanes />
+
+      {/* Flight Count Labels - Arrivals & Departures */}
+      <FlightLabels onShowArrivals={onShowArrivals} onShowDepartures={onShowDepartures} />
 
       {/* Soft fog for depth - very light for clean look */}
       <fog attach="fog" args={['#E8F4F8', 150, 300]} />
@@ -232,6 +242,23 @@ export function Scene() {
   const [selectedBuilding, setSelectedBuilding] = useState<BuildingData | null>(null)
   const [hoveredBuilding, setHoveredBuilding] = useState<BuildingData | null>(null)
   const [cameraRotation, setCameraRotation] = useState(0)
+  const { setPanel, closePanel, isOpen } = usePanelStore()
+
+  const handleShowArrivals = () => {
+    if (isOpen('flight-list-arrivals')) {
+      closePanel()
+    } else {
+      setPanel('flight-list-arrivals')
+    }
+  }
+
+  const handleShowDepartures = () => {
+    if (isOpen('flight-list-departures')) {
+      closePanel()
+    } else {
+      setPanel('flight-list-departures')
+    }
+  }
 
   return (
     <SelectedBuildingContext.Provider
@@ -259,9 +286,14 @@ export function Scene() {
         style={{ background: '#E8F4F8' }}
       >
         <Suspense fallback={null}>
-          <SceneContent />
+          <SceneContent 
+            onShowArrivals={handleShowArrivals}
+            onShowDepartures={handleShowDepartures}
+          />
         </Suspense>
       </Canvas>
+      
+      {/* Panels are now rendered globally at app level - no duplicates needed here */}
       </CameraContext.Provider>
     </SelectedBuildingContext.Provider>
   )

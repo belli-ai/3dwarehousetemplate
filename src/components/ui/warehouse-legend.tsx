@@ -11,19 +11,16 @@ export function WarehouseLegend() {
   ]
 
   return (
-    <div className="bg-white/90 backdrop-blur-sm rounded-lg p-4 shadow-lg">
-      <h3 className="text-sm font-semibold mb-3 text-gray-800">Legend</h3>
-      <div className="space-y-2">
+    <div className="bg-white/90 backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg">
+      <div className="flex items-center gap-4">
+        <span className="text-xs font-semibold text-gray-800">Legend:</span>
         {legendItems.map((item) => (
           <div key={item.label} className="flex items-center gap-2">
             <div
-              className="w-4 h-4 rounded"
+              className="w-3 h-3 rounded"
               style={{ backgroundColor: item.color }}
             />
-            <div className="text-xs">
-              <div className="text-gray-800">{item.label}</div>
-              <div className="text-gray-500">{item.labelJa}</div>
-            </div>
+            <div className="text-xs text-gray-800">{item.label}</div>
           </div>
         ))}
       </div>
