@@ -7,9 +7,10 @@ type ZoneLabelProps = {
   zone: Zone
   buildingPosition: [number, number, number]
   viewMode: ViewMode
+  onClick?: (zone: Zone) => void
 }
 
-export function ZoneLabel({ zone, buildingPosition, viewMode }: ZoneLabelProps) {
+export function ZoneLabel({ zone, buildingPosition, viewMode, onClick }: ZoneLabelProps) {
   const [bx, by, bz] = buildingPosition
   const [x, , z] = zone.position
   
@@ -35,8 +36,22 @@ export function ZoneLabel({ zone, buildingPosition, viewMode }: ZoneLabelProps) 
           <meshStandardMaterial color="#6B7280" metalness={0.7} roughness={0.3} />
         </mesh>
         
-        {/* 看板プレート（表） */}
-        <mesh position={[0, signHeight, 0.08]}>
+        {/* 看板プレート（表） - Clickable */}
+        <mesh 
+          position={[0, signHeight, 0.08]}
+          onClick={onClick ? () => onClick(zone) : undefined}
+          onPointerOver={(e) => {
+            if (onClick) {
+              e.stopPropagation()
+              document.body.style.cursor = 'pointer'
+            }
+          }}
+          onPointerOut={() => {
+            if (onClick) {
+              document.body.style.cursor = 'default'
+            }
+          }}
+        >
           <boxGeometry args={[signWidth, 1.5, 0.15]} />
           <meshStandardMaterial color={bgColor} />
         </mesh>
@@ -113,12 +128,13 @@ export function ZoneLabel({ zone, buildingPosition, viewMode }: ZoneLabelProps) 
         <meshStandardMaterial color={bgColor} />
       </mesh>
       
-      {/* ラベルカード */}
+      {/* ラベルカード - Clickable */}
       <Html
         center
-        style={{ pointerEvents: 'none' }}
+        style={{ pointerEvents: onClick ? 'auto' : 'none' }}
       >
         <div
+          onClick={onClick ? () => onClick(zone) : undefined}
           style={{
             backgroundColor: bgColor,
             color: 'white',
@@ -131,6 +147,20 @@ export function ZoneLabel({ zone, buildingPosition, viewMode }: ZoneLabelProps) 
             transform: 'skewX(-5deg)',
             minWidth: isMainArea ? '84px' : '66px',
             textAlign: 'center',
+            cursor: onClick ? 'pointer' : 'default',
+            transition: 'all 0.2s',
+          }}
+          onMouseEnter={(e) => {
+            if (onClick) {
+              e.currentTarget.style.transform = 'skewX(-5deg) scale(1.05)'
+              e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.4)'
+            }
+          }}
+          onMouseLeave={(e) => {
+            if (onClick) {
+              e.currentTarget.style.transform = 'skewX(-5deg) scale(1)'
+              e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.3)'
+            }
           }}
         >
           {zone.name}

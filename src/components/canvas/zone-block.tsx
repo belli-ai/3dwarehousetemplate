@@ -70,11 +70,12 @@ export function ZoneBlock({
   const [zoneWidth, , zoneDepth] = zone.size
 
   // 床エリアとして表示
-  const displayHeight = isExterior ? 0.3 : 0.05
+  // In interior mode, make zones very thin and position higher to avoid overlap
+  const displayHeight = isExterior ? 0.3 : 0.01
 
   const absolutePosition: [number, number, number] = [
     bx + x,
-    by + (isExterior ? 0.35 : 0.3),
+    by + (isExterior ? 0.35 : 1.5), // Much higher position in interior to avoid overlap
     bz + z,
   ]
 

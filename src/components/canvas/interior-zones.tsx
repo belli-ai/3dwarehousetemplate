@@ -40,6 +40,7 @@ export function InteriorZones({ viewMode, onZoneSelect, selectedZoneId }: Interi
             zone={zone}
             buildingPosition={cargoBuilding8.position}
             viewMode={viewMode}
+            onClick={handleZoneClick}
           />
         </group>
       ))}
@@ -59,6 +60,7 @@ export function InteriorZones({ viewMode, onZoneSelect, selectedZoneId }: Interi
             zone={zone}
             buildingPosition={cargoBuilding7.position}
             viewMode={viewMode}
+            onClick={handleZoneClick}
           />
         </group>
       ))}

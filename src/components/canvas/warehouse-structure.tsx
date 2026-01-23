@@ -5,7 +5,6 @@ import { MeshStandardMaterial, DoubleSide } from 'three'
 import {
   createCeilingMaterial,
   createSteelBeamMaterial,
-  createPolishedConcreteMaterial,
 } from '@/lib/materials'
 import type { ViewMode } from '@/lib/types'
 
@@ -28,7 +27,6 @@ export function WarehouseStructure({
 
   const ceilingMaterial = useMemo(() => createCeilingMaterial(), [])
   const beamMaterial = useMemo(() => createSteelBeamMaterial(), [])
-  const floorMaterial = useMemo(() => createPolishedConcreteMaterial(), [])
 
   const ceilingHeight = height - 2
   const numBeamsX = Math.floor(width / 30) + 1
@@ -36,15 +34,7 @@ export function WarehouseStructure({
 
   return (
     <group position={buildingPosition}>
-      {/* Polished concrete floor */}
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.25, 0]}
-        receiveShadow
-        material={floorMaterial}
-      >
-        <planeGeometry args={[width - 1, depth - 1]} />
-      </mesh>
+      {/* Polished concrete floor - Removed to prevent overlap, using main ground plane instead */}
 
       {/* Ceiling */}
       <mesh position={[0, ceilingHeight, 0]} material={ceilingMaterial}>

@@ -80,82 +80,79 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-7xl h-[90vh] flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-ana-blue to-blue-600 text-white p-6 flex items-center justify-between">
+        {/* Header - Compact */}
+        <div className="bg-gradient-to-r from-ana-blue to-blue-600 text-white p-3 flex items-center justify-between">
           <div>
-            <h2 className="text-3xl font-bold mb-2">Cargo Tracking System</h2>
-            <p className="text-blue-100">Real-time AWB tracking and monitoring</p>
+            <h2 className="text-xl font-bold">Cargo Tracking System</h2>
+            <p className="text-xs text-blue-100">Real-time AWB tracking</p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+            className="p-1.5 hover:bg-white/20 rounded-lg transition-colors"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" />
           </button>
         </div>
         
-        {/* Stats Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-gray-50 border-b">
+        {/* Stats Bar - Compact */}
+        <div className="grid grid-cols-4 gap-2 px-3 py-2 bg-gray-50 border-b">
           <StatCard
-            icon={<PackageIcon className="w-6 h-6 text-blue-600" />}
-            label="Total Packages"
+            icon={<PackageIcon className="w-4 h-4 text-blue-600" />}
+            label="Total"
             value={stats.totalPackages}
           />
           <StatCard
-            icon={<TrendingDown className="w-6 h-6 text-blue-600" />}
-            label="Inbound Today"
+            icon={<TrendingDown className="w-4 h-4 text-blue-600" />}
+            label="Inbound"
             value={stats.inboundToday}
           />
           <StatCard
-            icon={<TrendingUp className="w-6 h-6 text-blue-600" />}
-            label="Outbound Today"
+            icon={<TrendingUp className="w-4 h-4 text-blue-600" />}
+            label="Outbound"
             value={stats.outboundToday}
           />
           <StatCard
-            icon={<Warehouse className="w-6 h-6 text-blue-600" />}
-            label="In Warehouse"
+            icon={<Warehouse className="w-4 h-4 text-blue-600" />}
+            label="Warehouse"
             value={stats.inWarehouse}
           />
         </div>
         
-        {/* Process Step Tabs - CLICKABLE */}
-        <div className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 border-b">
-          <h3 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
-            <Filter className="w-4 h-4" />
-            <span>Filter by Process Step</span>
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
-            <StageCard
+        {/* Process Step Tabs - One Line Compact */}
+        <div className="px-3 py-2 bg-gradient-to-br from-blue-50 to-blue-100 border-b">
+          <div className="flex items-center gap-2 flex-wrap">
+            <Filter className="w-3 h-3 text-gray-600" />
+            <StageButton
               stage="All"
               count={packageList.length}
               isActive={processStep === 'all'}
               onClick={() => setProcessStep('all')}
             />
-            <StageCard
+            <StageButton
               stage="Arriving"
               count={packageList.filter(p => p.status === 'arriving' || p.status === 'unloading-plane').length}
               isActive={processStep === 'arriving'}
               onClick={() => setProcessStep('arriving')}
             />
-            <StageCard
+            <StageButton
               stage="Customs"
               count={packageList.filter(p => p.status === 'customs-import' || p.status === 'customs-export').length}
               isActive={processStep === 'customs'}
               onClick={() => setProcessStep('customs')}
             />
-            <StageCard
+            <StageButton
               stage="Warehouse"
               count={packageList.filter(p => p.status === 'in-warehouse').length}
               isActive={processStep === 'warehouse'}
               onClick={() => setProcessStep('warehouse')}
             />
-            <StageCard
+            <StageButton
               stage="Transit"
               count={packageList.filter(p => p.status === 'loading-truck' || p.status === 'in-transit-truck' || p.status === 'loading-plane').length}
               isActive={processStep === 'transit'}
               onClick={() => setProcessStep('transit')}
             />
-            <StageCard
+            <StageButton
               stage="Completed"
               count={packageList.filter(p => p.status === 'delivered' || p.status === 'departed').length}
               isActive={processStep === 'completed'}
@@ -164,21 +161,21 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
           </div>
         </div>
         
-        {/* Search Filter */}
-        <div className="p-6 border-b bg-white">
-          <div className="flex items-center gap-4">
+        {/* Search Filter - Compact */}
+        <div className="px-3 py-2 border-b bg-white">
+          <div className="flex items-center gap-3">
             <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               <input
                 type="text"
                 placeholder="Search by AWB, shipper, consignee, or location..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-8 pr-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
-            <div className="text-sm text-gray-600">
-              Showing <span className="font-semibold text-blue-600">{filteredPackages.length}</span> packages
+            <div className="text-xs text-gray-600 whitespace-nowrap">
+              <span className="font-semibold text-blue-600">{filteredPackages.length}</span> packages
             </div>
           </div>
         </div>
@@ -250,14 +247,14 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
 
 function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
-    <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
-      <div className="flex items-center gap-3">
-        <div className="p-2 rounded-lg bg-blue-50">
+    <div className="bg-white rounded-lg p-2 shadow-sm border border-gray-200">
+      <div className="flex items-center gap-2">
+        <div className="p-1 rounded bg-blue-50">
           {icon}
         </div>
         <div>
-          <p className="text-sm text-gray-600">{label}</p>
-          <p className="text-2xl font-bold text-gray-900">{value}</p>
+          <p className="text-xs text-gray-600">{label}</p>
+          <p className="text-lg font-bold text-gray-900">{value}</p>
         </div>
       </div>
     </div>
@@ -289,6 +286,29 @@ function StageCard({
       <p className={`text-xs ${isActive ? 'text-blue-100' : 'text-gray-500'}`}>
         packages
       </p>
+    </button>
+  )
+}
+
+function StageButton({ 
+  stage, 
+  count, 
+  isActive, 
+  onClick 
+}: { 
+  stage: string; 
+  count: number; 
+  isActive?: boolean; 
+  onClick?: () => void 
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
+        isActive ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100'
+      } border border-gray-200`}
+    >
+      {stage} ({count})
     </button>
   )
 }

@@ -111,17 +111,18 @@ function MainContent() {
       {/* Kousuke's UI Controls - Only show in Warehouse views */}
       {viewMode.viewMode !== 'airport' && (
         <div className="absolute inset-0 z-50 pointer-events-none">
-          {/* Bottom Bar - Legend and Alert Button aligned with Quick Access */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-auto z-50 flex items-center gap-3">
-            {/* Legend - Horizontal */}
+          {/* Legend - Bottom Left */}
+          <div className="absolute bottom-6 left-4 pointer-events-auto z-50">
             <WarehouseLegend />
-            
-            {/* Alert Button */}
+          </div>
+          
+          {/* Alert Button - Bottom Right */}
+          <div className="absolute bottom-6 right-4 pointer-events-auto z-50">
             <WarehouseControls />
           </div>
           
-          {/* Zone Info Panel - Bottom Right (Shows details when clicking zones) */}
-          <div className="absolute bottom-4 right-4 pointer-events-auto z-50">
+          {/* Zone Info Panel - Bottom Right Above Alert (Shows details when clicking zones) */}
+          <div className="absolute bottom-20 right-4 pointer-events-auto z-50">
             <ZoneInfoPanel />
           </div>
         </div>

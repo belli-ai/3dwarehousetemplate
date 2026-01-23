@@ -54,17 +54,22 @@ export function CargoBuilding8({ viewMode, onClick }: CargoBuilding8Props) {
   return (
     <group>
       {/* ===== 床 ===== */}
-      {/* Import Area床 (左下) */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-50, 0.05, 45]} receiveShadow>
-        <planeGeometry args={[100, 90]} />
-        <meshStandardMaterial color="#D1D5DB" roughness={0.8} />
-      </mesh>
-      
-      {/* Export Area床 (右側) */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[50, 0.05, 0]} receiveShadow>
-        <planeGeometry args={[100, 180]} />
-        <meshStandardMaterial color="#D1D5DB" roughness={0.8} />
-      </mesh>
+      {/* Only show building floors in exterior view to prevent overlap */}
+      {isExteriorView && (
+        <>
+          {/* Import Area床 (左下) */}
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-50, 0.05, 45]} receiveShadow>
+            <planeGeometry args={[100, 90]} />
+            <meshStandardMaterial color="#D1D5DB" roughness={0.8} />
+          </mesh>
+          
+          {/* Export Area床 (右側) - Lowered by 1 unit to prevent overlap */}
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[50, -0.95, 0]} receiveShadow>
+            <planeGeometry args={[100, 180]} />
+            <meshStandardMaterial color="#D1D5DB" roughness={0.8} />
+          </mesh>
+        </>
+      )}
 
       {/* ===== 外壁 ===== */}
       

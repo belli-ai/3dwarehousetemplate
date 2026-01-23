@@ -51,15 +51,17 @@ export function BuildingExterior({ building, viewMode, onClick }: BuildingExteri
 
   return (
     <group position={building.position}>
-      {/* 床 - 内部が見えるようにグレーの床 */}
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.2, 0]}
-        receiveShadow
-      >
-        <planeGeometry args={[width - 3, depth - 3]} />
-        <meshStandardMaterial color="#D1D5DB" roughness={0.8} />
-      </mesh>
+      {/* 床 - Only show in exterior view to prevent overlap */}
+      {isExteriorView && (
+        <mesh
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[0, 0.2, 0]}
+          receiveShadow
+        >
+          <planeGeometry args={[width - 3, depth - 3]} />
+          <meshStandardMaterial color="#D1D5DB" roughness={0.8} />
+        </mesh>
+      )}
 
       {/* 屋根は完全になし - カットアウェイスタイル */}
       
