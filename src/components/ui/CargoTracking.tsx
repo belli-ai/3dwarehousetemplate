@@ -317,7 +317,6 @@ function StatusBadge({ status }: { status: CargoStatus }) {
   const config = STATUS_CONFIG[status]
   return (
     <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-white text-xs font-medium ${config.color}`}>
-      <span>{config.icon}</span>
       <span>{config.label}</span>
     </span>
   )

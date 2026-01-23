@@ -1,4 +1,4 @@
-import type { BuildingData } from './types'
+import type { BuildingData } from '@/components/airport/Buildings'
 
 // Layout JSON structure types
 type LayoutRunway = {

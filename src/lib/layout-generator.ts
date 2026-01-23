@@ -1,4 +1,5 @@
-import type { PixelType, PixelGrid, BuildingData, BoundingBox } from './types'
+import type { PixelType, PixelGrid, BoundingBox } from './types'
+import type { BuildingData } from '@/components/airport/Buildings'
 import { SCENE_CONFIG, MATERIAL_COLORS } from './constants'
 
 /**

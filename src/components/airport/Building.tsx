@@ -5,7 +5,7 @@ import { useFrame, ThreeEvent } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import * as THREE from 'three'
 
-import type { BuildingData } from '@/lib/types'
+import type { BuildingData } from './Buildings'
 import { MATERIAL_COLORS } from '@/lib/constants'
 
 type BuildingProps = {
@@ -33,34 +33,37 @@ export function Building({ data, onClick }: BuildingProps) {
 
   // Material with emissive glow based on status
   const material = useMemo(() => {
+    const baseColor = data.type === 'terminal' ? '#FFE66D' : '#FF6B6B'
     const emissiveColor = data.type === 'terminal' 
       ? MATERIAL_COLORS.buildingYellowEmissive 
       : MATERIAL_COLORS.buildingRedEmissive
 
+    const status = data.status || 'idle'
     const statusIntensity = {
       active: 0.15,
-      loading: 0.3,
+      maintenance: 0.3,
       idle: 0.05,
     }
 
     return new THREE.MeshStandardMaterial({
-      color: data.color,
+      color: baseColor,
       emissive: emissiveColor,
-      emissiveIntensity: isHovered ? 0.4 : statusIntensity[data.status],
+      emissiveIntensity: isHovered ? 0.4 : statusIntensity[status],
       roughness: 0.6,
       metalness: 0.2,
     })
-  }, [data.color, data.type, data.status, isHovered])
+  }, [data.type, data.status, isHovered])
 
   // Roof material (slightly different shade)
   const roofMaterial = useMemo(() => {
-    const color = new THREE.Color(data.color).multiplyScalar(0.8)
+    const baseColor = data.type === 'terminal' ? '#FFE66D' : '#FF6B6B'
+    const color = new THREE.Color(baseColor).multiplyScalar(0.8)
     return new THREE.MeshStandardMaterial({
       color,
       roughness: 0.4,
       metalness: 0.3,
     })
-  }, [data.color])
+  }, [data.type])
 
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation()
@@ -78,10 +81,16 @@ export function Building({ data, onClick }: BuildingProps) {
     document.body.style.cursor = 'auto'
   }
 
-  const loadPercentage = Math.round((data.currentLoad / data.capacity) * 100)
+  // Calculate dimensions from position array or use defaults
+  const [x, , z] = data.position
+  const width = 20 // Default width
+  const depth = 15 // Default depth
+  const capacity = data.capacity || 100
+  const occupancy = data.occupancy || 0
+  const loadPercentage = Math.round((occupancy / capacity) * 100)
 
   return (
-    <group position={[data.x, 0, data.z]}>
+    <group position={[x, 0, z]}>
       {/* Main building body */}
       <mesh
         ref={meshRef}
@@ -92,7 +101,7 @@ export function Building({ data, onClick }: BuildingProps) {
         onPointerOver={handlePointerOver}
         onPointerOut={handlePointerOut}
       >
-        <boxGeometry args={[data.width, data.height, data.depth]} />
+        <boxGeometry args={[width, data.height, depth]} />
         <primitive object={material} attach="material" />
       </mesh>
 
@@ -101,15 +110,15 @@ export function Building({ data, onClick }: BuildingProps) {
         position={[0, data.height + 0.5, 0]}
         castShadow
       >
-        <boxGeometry args={[data.width * 0.9, 1, data.depth * 0.9]} />
+        <boxGeometry args={[width * 0.9, 1, depth * 0.9]} />
         <primitive object={roofMaterial} attach="material" />
       </mesh>
 
       {/* Loading bay indicators */}
       <LoadingBays 
-        width={data.width} 
-        depth={data.depth} 
-        status={data.status}
+        width={width} 
+        depth={depth} 
+        status={data.status || 'idle'}
       />
 
       {/* Hover label */}
@@ -125,7 +134,7 @@ export function Building({ data, onClick }: BuildingProps) {
             <div className="mt-1 flex items-center gap-2">
               <span className={`h-2 w-2 rounded-full ${
                 data.status === 'active' ? 'bg-emerald-500' :
-                data.status === 'loading' ? 'bg-amber-500 animate-pulse' :
+                data.status === 'maintenance' ? 'bg-amber-500 animate-pulse' :
                 'bg-slate-500'
               }`} />
               <span className="font-mono text-xs text-slate-300">
@@ -139,14 +148,14 @@ export function Building({ data, onClick }: BuildingProps) {
       {/* Status light on top */}
       <StatusLight 
         position={[0, data.height + 2, 0]} 
-        status={data.status}
+        status={data.status || 'idle'}
       />
     </group>
   )
 }
 
 // Loading bay doors on the side of the building
-function LoadingBays({ width, depth, status }: { width: number; depth: number; status: string }) {
+function LoadingBays({ width, depth, status }: { width: number; depth: number; status: 'active' | 'maintenance' | 'idle' }) {
   const bayCount = Math.max(2, Math.floor(width / 8))
   const bayWidth = 3
   const bayHeight = 4
@@ -158,9 +167,9 @@ function LoadingBays({ width, depth, status }: { width: number; depth: number; s
         <mesh key={i} position={[spacing * (i + 1) - width / 2, 0, 0]}>
           <boxGeometry args={[bayWidth, bayHeight, 0.2]} />
           <meshStandardMaterial
-            color={status === 'loading' ? '#fbbf24' : '#374151'}
-            emissive={status === 'loading' ? '#fbbf24' : '#000000'}
-            emissiveIntensity={status === 'loading' ? 0.5 : 0}
+            color={status === 'maintenance' ? '#fbbf24' : '#374151'}
+            emissive={status === 'maintenance' ? '#fbbf24' : '#000000'}
+            emissiveIntensity={status === 'maintenance' ? 0.5 : 0}
           />
         </mesh>
       ))}
@@ -169,12 +178,12 @@ function LoadingBays({ width, depth, status }: { width: number; depth: number; s
 }
 
 // Blinking status light on building roof
-function StatusLight({ position, status }: { position: [number, number, number]; status: string }) {
+function StatusLight({ position, status }: { position: [number, number, number]; status: 'active' | 'maintenance' | 'idle' }) {
   const lightRef = useRef<THREE.PointLight>(null)
   const [intensity, setIntensity] = useState(1)
 
   useFrame((_, delta) => {
-    if (status === 'loading') {
+    if (status === 'maintenance') {
       setIntensity((prev) => {
         const newVal = prev + delta * 4
         return newVal > Math.PI * 2 ? 0 : newVal
@@ -182,8 +191,8 @@ function StatusLight({ position, status }: { position: [number, number, number];
     }
   })
 
-  const color = status === 'active' ? '#22c55e' : status === 'loading' ? '#fbbf24' : '#6b7280'
-  const pulseIntensity = status === 'loading' ? Math.abs(Math.sin(intensity)) * 2 : 1
+  const color = status === 'active' ? '#22c55e' : status === 'maintenance' ? '#fbbf24' : '#6b7280'
+  const pulseIntensity = status === 'maintenance' ? Math.abs(Math.sin(intensity)) * 2 : 1
 
   return (
     <group position={position}>

@@ -31,7 +31,7 @@ export function DataStatsOverlay() {
   
   // Calculate packages in transit (not yet delivered)
   const packagesInTransit = Array.from(packages.values()).filter(
-    pkg => pkg.status !== 'delivered' && pkg.status !== 'in_warehouse'
+    pkg => pkg.status !== 'delivered' && pkg.status !== 'departed' && pkg.status !== 'in-warehouse'
   ).length
 
   return (

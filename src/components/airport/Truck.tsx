@@ -4,8 +4,13 @@ import { useRef, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
-import type { TruckPath } from '@/lib/types'
 import { MATERIAL_COLORS } from '@/lib/constants'
+
+type TruckPath = {
+  waypoints: [number, number, number][]
+  speed?: number
+  color?: string
+}
 
 type TruckProps = {
   path: TruckPath
@@ -28,7 +33,8 @@ export function Truck({ path }: TruckProps) {
     if (!groupRef.current) return
 
     // Update progress
-    progressRef.current += delta * path.speed * 0.1
+    const speed = path.speed || 1
+    progressRef.current += delta * speed * 0.1
     if (progressRef.current > 1) progressRef.current = 0
 
     // Get position and direction on curve
@@ -45,7 +51,7 @@ export function Truck({ path }: TruckProps) {
 
   return (
     <group ref={groupRef}>
-      <TruckMesh color={path.color} />
+      <TruckMesh color={path.color || '#FF6B6B'} />
       
       {/* Headlights */}
       <pointLight

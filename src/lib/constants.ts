@@ -59,3 +59,50 @@ export const ALERT_COLORS = {
   background: '#FFFFFF',
   border: '#E5E7EB',
 } as const
+
+// Material colors for airport elements
+export const MATERIAL_COLORS = {
+  runway: '#2A2A2A', // Dark gray/black for runway surface
+  runwayMarkings: '#FFFFFF', // White for runway markings
+  truckCargo: '#FFA500', // Orange for truck cargo
+  buildingYellowEmissive: '#FFD700', // Gold/yellow emissive for terminals
+  buildingRedEmissive: '#FF6B6B', // Red emissive for warehouses
+} as const
+
+// Taxiway data - positions and dimensions for taxiway segments
+export const TAXIWAYS: Array<{ x: number; z: number; width: number; depth: number }> = []
+
+// Color thresholds for image parsing
+export const COLOR_THRESHOLDS = {
+  background: {
+    minR: 200,
+    minG: 200,
+    minB: 200,
+    maxDiff: 30,
+  },
+  runway: {
+    minR: 240,
+    minG: 240,
+    minB: 240,
+  },
+  buildingYellow: {
+    minR: 200,
+    minG: 150,
+    maxB: 100,
+  },
+  buildingRed: {
+    minR: 200,
+    maxG: 150,
+    maxB: 150,
+  },
+} as const
+
+// Scene configuration for layout generation
+export const SCENE_CONFIG = {
+  scaleFactor: 0.5,
+  minBuildingSize: 5,
+  buildingHeight: {
+    terminal: 8,
+    warehouse: 6,
+  },
+} as const

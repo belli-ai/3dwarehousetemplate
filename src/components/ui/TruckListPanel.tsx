@@ -17,8 +17,8 @@ export function TruckListPanel({ trucks, onClose }: TruckListPanelProps) {
     switch (status) {
       case 'arriving': return 'bg-blue-500'
       case 'unloading': return 'bg-blue-400'
-      case 'loading': return 'bg-blue-500'
       case 'departing': return 'bg-blue-600'
+      case 'gone': return 'bg-gray-500'
       default: return 'bg-gray-500'
     }
   }

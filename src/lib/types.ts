@@ -1,5 +1,20 @@
 export type ViewMode = 'airport' | 'exterior' | 'interior'
 
+export type PixelType = 'background' | 'runway' | 'building_yellow' | 'building_red' | 'apron' | 'taxiway' | 'terminal' | 'warehouse' | 'concrete' | 'grass' | 'road' | 'unknown'
+
+export type PixelGrid = {
+  width: number
+  height: number
+  data: PixelType[][]
+}
+
+export type BoundingBox = {
+  minX: number
+  maxX: number
+  minZ: number
+  maxZ: number
+}
+
 export type ProblemAlert = {
   id: string
   position: [number, number, number]

@@ -144,8 +144,8 @@ export function getPixelsByType(
 /**
  * Count pixels by type for debugging
  */
-export function countPixelTypes(grid: PixelGrid): Record<PixelType, number> {
-  const counts: Record<PixelType, number> = {
+export function countPixelTypes(grid: PixelGrid): Partial<Record<PixelType, number>> {
+  const counts: Partial<Record<PixelType, number>> = {
     background: 0,
     apron: 0,
     runway: 0,
@@ -155,7 +155,8 @@ export function countPixelTypes(grid: PixelGrid): Record<PixelType, number> {
 
   for (let y = 0; y < grid.height; y++) {
     for (let x = 0; x < grid.width; x++) {
-      counts[grid.data[y][x]]++
+      const type = grid.data[y][x]
+      counts[type] = (counts[type] || 0) + 1
     }
   }
 
