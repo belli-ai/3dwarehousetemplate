@@ -16,21 +16,21 @@ export function Ground() {
         infiniteGrid
         cellSize={10}
         cellThickness={0.3}
-        cellColor="#B0B0B0"
+        cellColor="#404040"
         sectionSize={50}
         sectionThickness={0.8}
-        sectionColor="#808080"
+        sectionColor="#606060"
         fadeDistance={500}
         fadeStrength={1.5}
       />
 
-      {/* Clean white/light gray base ground plane */}
+      {/* Clean dark gray base ground plane */}
       <mesh position={[6, -0.1, -11]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[WORLD_WIDTH, WORLD_HEIGHT]} />
         <meshStandardMaterial 
-          color="#F0F0F0" 
-          metalness={0.1}
-          roughness={0.9}
+          color="#1A1A1A" 
+          metalness={0.2}
+          roughness={0.8}
         />
       </mesh>
     </group>

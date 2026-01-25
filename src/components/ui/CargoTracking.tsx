@@ -78,8 +78,8 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
   })
   
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-7xl h-[90vh] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-gray-900 rounded-2xl shadow-2xl w-full max-w-7xl h-[90vh] flex flex-col overflow-hidden border border-gray-700">
         {/* Header - Compact */}
         <div className="bg-gradient-to-r from-belli-orange-600 to-belli-red-500 text-white p-3 flex items-center justify-between">
           <div>
@@ -95,7 +95,7 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
         </div>
         
         {/* Stats Bar - Compact */}
-        <div className="grid grid-cols-4 gap-2 px-3 py-2 bg-gray-50 border-b">
+        <div className="grid grid-cols-4 gap-2 px-3 py-2 bg-gray-800 border-b border-gray-700">
           <StatCard
             icon={<PackageIcon className="w-4 h-4 text-belli-orange-600" />}
             label="Total"
@@ -119,7 +119,7 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
         </div>
         
         {/* Process Step Tabs - One Line Compact */}
-        <div className="px-3 py-2 bg-gradient-to-br from-orange-50 to-orange-100 border-b">
+        <div className="px-3 py-2 bg-gray-800 border-b border-gray-700">
           <div className="flex items-center gap-2 flex-wrap">
             <Filter className="w-3 h-3 text-gray-600" />
             <StageButton
@@ -162,7 +162,7 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
         </div>
         
         {/* Search Filter - Compact */}
-        <div className="px-3 py-2 border-b bg-white">
+        <div className="px-3 py-2 border-b border-gray-700 bg-gray-900">
           <div className="flex items-center gap-3">
             <div className="flex-1 relative">
               <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -171,38 +171,38 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
                 placeholder="Search by AWB, shipper, consignee, or location..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-belli-orange-500 focus:border-transparent"
+                className="w-full pl-8 pr-3 py-1.5 text-sm bg-gray-800 border border-gray-700 text-gray-200 placeholder-gray-500 rounded-lg focus:ring-2 focus:ring-belli-orange-500 focus:border-transparent"
               />
             </div>
-            <div className="text-xs text-gray-600 whitespace-nowrap">
-              <span className="font-semibold text-belli-orange-600">{filteredPackages.length}</span> packages
+            <div className="text-xs text-gray-400 whitespace-nowrap">
+              <span className="font-semibold text-belli-orange-400">{filteredPackages.length}</span> packages
             </div>
           </div>
         </div>
         
         {/* Package List */}
-        <div className="flex-1 overflow-auto">
+        <div className="flex-1 overflow-auto bg-gray-900">
           <table className="w-full">
-            <thead className="bg-gray-100 sticky top-0">
+            <thead className="bg-gray-800 sticky top-0 border-b border-gray-700">
               <tr>
-                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">AWB</th>
-                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">Status</th>
-                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">Priority</th>
-                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">Type</th>
-                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">Route</th>
-                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">Weight</th>
-                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">Location</th>
-                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">Updated</th>
+                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-300">AWB</th>
+                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-300">Status</th>
+                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-300">Priority</th>
+                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-300">Type</th>
+                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-300">Route</th>
+                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-300">Weight</th>
+                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-300">Location</th>
+                <th className="px-4 py-3 text-left text-sm font-semibold text-gray-300">Updated</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-gray-800">
               {filteredPackages.map((pkg) => (
                 <tr
                   key={pkg.awb}
                   onClick={() => setSelectedPackage(pkg)}
-                  className="hover:bg-orange-50 cursor-pointer transition-colors"
+                  className="hover:bg-gray-800 cursor-pointer transition-colors"
                 >
-                  <td className="px-4 py-3 text-sm font-mono font-semibold text-belli-orange-600">{pkg.awb}</td>
+                  <td className="px-4 py-3 text-sm font-mono font-semibold text-belli-orange-400">{pkg.awb}</td>
                   <td className="px-4 py-3">
                     <StatusBadge status={pkg.status} />
                   </td>
@@ -211,12 +211,12 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
                       {pkg.priority}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600 capitalize">{pkg.type}</td>
-                  <td className="px-4 py-3 text-sm font-medium">
+                  <td className="px-4 py-3 text-sm text-gray-400 capitalize">{pkg.type}</td>
+                  <td className="px-4 py-3 text-sm font-medium text-gray-300">
                     {pkg.origin} → {pkg.destination}
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{pkg.weight} kg</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{pkg.currentLocation}</td>
+                  <td className="px-4 py-3 text-sm text-gray-400">{pkg.weight} kg</td>
+                  <td className="px-4 py-3 text-sm text-gray-400">{pkg.currentLocation}</td>
                   <td className="px-4 py-3 text-sm text-gray-500">
                     {new Date(pkg.updatedAt).toLocaleTimeString()}
                   </td>
@@ -247,14 +247,14 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
 
 function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
-    <div className="bg-white rounded-lg p-2 shadow-sm border border-gray-200">
+    <div className="bg-gray-800/50 rounded-lg p-2 shadow-sm border border-gray-700">
       <div className="flex items-center gap-2">
-        <div className="p-1 rounded bg-belli-orange-50">
+        <div className="p-1 rounded bg-gray-700">
           {icon}
         </div>
         <div>
-          <p className="text-xs text-gray-600">{label}</p>
-          <p className="text-lg font-bold text-gray-900">{value}</p>
+          <p className="text-xs text-gray-400">{label}</p>
+          <p className="text-lg font-bold text-gray-200">{value}</p>
         </div>
       </div>
     </div>
@@ -305,8 +305,8 @@ function StageButton({
     <button
       onClick={onClick}
       className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
-        isActive ? 'bg-belli-orange-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100'
-      } border border-gray-200`}
+        isActive ? 'bg-belli-orange-600 text-white' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+      } border border-gray-700`}
     >
       {stage} ({count})
     </button>
@@ -325,7 +325,7 @@ function StatusBadge({ status }: { status: CargoStatus }) {
 function PackageDetailModal({ package: pkg, onClose }: { package: Package; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-auto" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-gray-900 rounded-xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-auto border border-gray-700" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="bg-gradient-to-r from-belli-orange-600 to-belli-red-500 text-white p-6">
           <div className="flex items-start justify-between">
@@ -343,7 +343,7 @@ function PackageDetailModal({ package: pkg, onClose }: { package: Package; onClo
         </div>
         
         {/* Content */}
-        <div className="p-6 space-y-6">
+        <div className="p-6 space-y-6 bg-gray-900">
           {/* Basic Info */}
           <div className="grid grid-cols-2 gap-4">
             <InfoField label="Type" value={pkg.type} />
@@ -356,7 +356,7 @@ function PackageDetailModal({ package: pkg, onClose }: { package: Package; onClo
           
           {/* Route */}
           <div>
-            <h4 className="font-semibold text-gray-900 mb-3">Route Information</h4>
+            <h4 className="font-semibold text-gray-200 mb-3">Route Information</h4>
             <div className="grid grid-cols-2 gap-4">
               <InfoField label="Origin" value={pkg.origin} />
               <InfoField label="Destination" value={pkg.destination} />
@@ -368,7 +368,7 @@ function PackageDetailModal({ package: pkg, onClose }: { package: Package; onClo
           {/* Flight Info */}
           {pkg.flightInfo && (
             <div>
-              <h4 className="font-semibold text-gray-900 mb-3">Flight Information</h4>
+              <h4 className="font-semibold text-gray-200 mb-3">Flight Information</h4>
               <div className="grid grid-cols-2 gap-4">
                 <InfoField label="Flight Number" value={pkg.flightInfo.flightNumber} />
                 <InfoField label="Scheduled" value={new Date(pkg.flightInfo.scheduledTime).toLocaleString()} />
@@ -378,18 +378,18 @@ function PackageDetailModal({ package: pkg, onClose }: { package: Package; onClo
           
           {/* Timeline */}
           <div>
-            <h4 className="font-semibold text-gray-900 mb-3">Timeline</h4>
+            <h4 className="font-semibold text-gray-200 mb-3">Timeline</h4>
             <div className="space-y-3">
               {pkg.timeline.map((event, index) => (
                 <div key={index} className="flex gap-4 items-start">
                   <div className="flex-shrink-0 w-24 text-sm text-gray-500">
                     {new Date(event.timestamp).toLocaleTimeString()}
                   </div>
-                  <div className="flex-1 bg-gray-50 rounded-lg p-3">
+                  <div className="flex-1 bg-gray-800 rounded-lg p-3 border border-gray-700">
                     <div className="flex items-center gap-2 mb-1">
                       <StatusBadge status={event.status} />
                     </div>
-                    <p className="text-sm text-gray-600">{event.location}</p>
+                    <p className="text-sm text-gray-400">{event.location}</p>
                     {event.notes && <p className="text-sm text-gray-500 mt-1">{event.notes}</p>}
                   </div>
                 </div>
@@ -406,7 +406,7 @@ function InfoField({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-sm text-gray-500 mb-1">{label}</p>
-      <p className="text-sm font-medium text-gray-900">{value}</p>
+      <p className="text-sm font-medium text-gray-200">{value}</p>
     </div>
   )
 }

@@ -7,15 +7,15 @@ export function WarehouseControls() {
   const { viewMode: mode } = viewMode
 
   return (
-    <div className="flex items-center gap-2 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-lg">
+    <div className="flex items-center gap-2 bg-gray-900/95 backdrop-blur-sm rounded-lg px-3 py-2 shadow-xl border border-gray-700">
       {/* Alert Toggle - Only show in exterior mode */}
       {mode === 'exterior' && (
         <button
           onClick={alerts.toggleAlerts}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-sm font-medium transition-all ${
             alerts.showAlerts
-              ? 'bg-red-500 text-white'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              ? 'bg-red-500 text-white shadow-lg'
+              : 'bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-700'
           }`}
         >
           <svg 

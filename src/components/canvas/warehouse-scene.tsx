@@ -101,10 +101,10 @@ export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneP
           infiniteGrid
           cellSize={10}
           cellThickness={0.3}
-          cellColor="#B0B0B0"
+          cellColor="#404040"
           sectionSize={50}
           sectionThickness={0.8}
-          sectionColor="#808080"
+          sectionColor="#606060"
           fadeDistance={500}
           fadeStrength={1.5}
         />
@@ -113,7 +113,7 @@ export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneP
       {/* Ground plane - extended to cover all elements including far roads */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[50, -0.5, 0]} receiveShadow>
         <planeGeometry args={[1200, 1000]} />
-        <meshStandardMaterial color={isInterior ? '#D1D5DB' : '#F0F0F0'} />
+        <meshStandardMaterial color={isInterior ? '#2A2A2A' : '#1A1A1A'} />
       </mesh>
       
       {/* Road Network */}

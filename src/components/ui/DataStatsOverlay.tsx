@@ -47,7 +47,7 @@ export function DataStatsOverlay() {
           <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
               <Plane className="w-4 h-4 text-gray-400" />
-              <span className="text-xs font-medium text-gray-700">Active Flights</span>
+              <span className="text-xs font-medium text-gray-300">Active Flights</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-bold text-gray-200">{activeFlights}</span>
@@ -59,7 +59,7 @@ export function DataStatsOverlay() {
           <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
               <Truck className="w-4 h-4 text-gray-400" />
-              <span className="text-xs font-medium text-gray-700">Active Trucks</span>
+              <span className="text-xs font-medium text-gray-300">Active Trucks</span>
             </div>
             <span className="text-sm font-bold text-gray-200">{activeTrucks}</span>
           </div>
@@ -68,7 +68,7 @@ export function DataStatsOverlay() {
           <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
               <Package className="w-4 h-4 text-gray-400" />
-              <span className="text-xs font-medium text-gray-700">Active ULDs</span>
+              <span className="text-xs font-medium text-gray-300">Active ULDs</span>
             </div>
             <span className="text-sm font-bold text-gray-200">{activeULDs}</span>
           </div>
@@ -77,7 +77,7 @@ export function DataStatsOverlay() {
           <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
               <Package className="w-4 h-4 text-gray-400" />
-              <span className="text-xs font-medium text-gray-700">Total Packages</span>
+              <span className="text-xs font-medium text-gray-300">Total Packages</span>
             </div>
             <span className="text-sm font-bold text-gray-200">{stats.totalPackages}</span>
           </div>
@@ -86,7 +86,7 @@ export function DataStatsOverlay() {
           <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-gray-400" />
-              <span className="text-xs font-medium text-gray-700">In Transit</span>
+              <span className="text-xs font-medium text-gray-300">In Transit</span>
             </div>
             <span className="text-sm font-bold text-gray-200">{packagesInTransit}</span>
           </div>
@@ -95,7 +95,7 @@ export function DataStatsOverlay() {
           <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-gray-400" />
-              <span className="text-xs font-medium text-gray-700">Total Weight</span>
+              <span className="text-xs font-medium text-gray-300">Total Weight</span>
             </div>
             <span className="text-sm font-bold text-gray-200">{totalCargoWeight.toFixed(0)} kg</span>
           </div>
@@ -104,7 +104,7 @@ export function DataStatsOverlay() {
           <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-gray-400" />
-              <span className="text-xs font-medium text-gray-700">In Warehouse</span>
+              <span className="text-xs font-medium text-gray-300">In Warehouse</span>
             </div>
             <span className="text-sm font-bold text-gray-200">{stats.inWarehouse}</span>
           </div>
