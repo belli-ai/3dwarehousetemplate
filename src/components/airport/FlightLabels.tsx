@@ -27,7 +27,7 @@ export function FlightLabels({ onShowArrivals, onShowDepartures }: FlightLabelsP
         position={[-30, 12, 25]}
         text={`${arrivalFlights.length} Arrivals`}
         subtext={`Inbound Flights`}
-        color="#2563EB"
+        color="#FF6B35"
         isLarge={true}
         onClick={onShowArrivals}
       />
@@ -37,7 +37,7 @@ export function FlightLabels({ onShowArrivals, onShowDepartures }: FlightLabelsP
         position={[10, 12, 25]}
         text={`${departureFlights.length} Departures`}
         subtext={`Outbound Flights`}
-        color="#2563EB"
+        color="#FF6B35"
         isLarge={true}
         onClick={onShowDepartures}
       />

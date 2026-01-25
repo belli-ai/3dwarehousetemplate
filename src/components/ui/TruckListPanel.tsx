@@ -28,7 +28,7 @@ export function TruckListPanel({ trucks, onClose }: TruckListPanelProps) {
   }
 
   return (
-    <div className="fixed top-20 right-4 w-96 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl z-[100] max-h-[80vh] overflow-y-auto border border-gray-200">
+    <div className="fixed top-20 right-4 w-96 bg-gray-900/95 backdrop-blur-md rounded-xl shadow-2xl z-[100] max-h-[80vh] overflow-y-auto border border-gray-700">
       <div className="sticky top-0 bg-gradient-to-r from-gray-700 to-gray-800 text-white p-5 rounded-t-xl">
         <div className="flex justify-between items-start">
           <div>
@@ -55,12 +55,12 @@ export function TruckListPanel({ trucks, onClose }: TruckListPanelProps) {
           return (
             <div
               key={truck.id}
-              className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-4 border border-gray-200 hover:border-gray-400 hover:shadow-md transition-all cursor-pointer"
+              className="bg-gray-800/50 rounded-lg p-4 border border-gray-700 hover:border-gray-500 hover:shadow-md transition-all cursor-pointer"
               onClick={() => handleTruckClick(truck.id)}
             >
               <div className="flex justify-between items-start mb-3">
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900">Truck {truck.id.split('-')[1]}</h3>
+                  <h3 className="text-lg font-bold text-gray-100">Truck {truck.id.split('-')[1]}</h3>
                   <span className={`inline-block mt-1 px-2 py-1 rounded text-xs font-semibold ${getTypeColor(truck.type)}`}>
                     {truck.type === 'incoming' ? 'Incoming' : 'Outgoing'}
                   </span>
@@ -73,23 +73,23 @@ export function TruckListPanel({ trucks, onClose }: TruckListPanelProps) {
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div>
                   <p className="text-gray-500 text-xs mb-1">Cargo Items</p>
-                  <p className="font-semibold text-gray-900">{truck.cargo.length} items</p>
+                  <p className="font-semibold text-gray-200">{truck.cargo.length} items</p>
                 </div>
                 <div>
                   <p className="text-gray-500 text-xs mb-1">Total Pieces</p>
-                  <p className="font-semibold text-gray-900">{totalPieces} pcs</p>
+                  <p className="font-semibold text-gray-200">{totalPieces} pcs</p>
                 </div>
                 <div>
                   <p className="text-gray-500 text-xs mb-1">Total Weight</p>
-                  <p className="font-semibold text-gray-900">{totalWeight.toFixed(1)} kg</p>
+                  <p className="font-semibold text-gray-200">{totalWeight.toFixed(1)} kg</p>
                 </div>
                 <div>
                   <p className="text-gray-500 text-xs mb-1">Arrival Time</p>
-                  <p className="font-semibold text-gray-900">{truck.arrivalTime.toLocaleTimeString()}</p>
+                  <p className="font-semibold text-gray-200">{truck.arrivalTime.toLocaleTimeString()}</p>
                 </div>
               </div>
 
-              <p className="text-xs text-gray-600 font-semibold mt-2">Click to view details →</p>
+              <p className="text-xs text-gray-400 font-semibold mt-2">Click to view details →</p>
             </div>
           )
         })}

@@ -29,7 +29,7 @@ export function VehicleCountLabels({ onShowTrucks, onShowTrolleys }: VehicleCoun
         position={[0, 12, 115]}
         text={`${totalTrucks} Trucks`}
         subtext={`${incomingTrucks} Incoming • ${outgoingTrucks} Outgoing`}
-        color="#6B7280"
+        color="#FF6B35"
         isLarge={true}
         onClick={onShowTrucks}
       />
@@ -39,7 +39,7 @@ export function VehicleCountLabels({ onShowTrucks, onShowTrolleys }: VehicleCoun
           position={[108, 12, 5]}
           text={`${activeTrolleysList.length} ULDs`}
           subtext={`${loadedTrolleys} Ready • CHS 7 Build-up`}
-          color="#3B7BBF"
+          color="#FF6B35"
           isLarge={true}
           onClick={onShowTrolleys}
         />
