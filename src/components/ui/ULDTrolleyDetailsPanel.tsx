@@ -59,13 +59,13 @@ export function ULDTrolleyDetailsPanel({ trolley, onClose }: ULDTrolleyDetailsPa
         {linkedFlight && (
           <div className="mb-5 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-300 rounded-lg">
             <div className="flex items-start gap-3">
-              <div className="p-2 bg-blue-600 rounded-lg text-white">
+              <div className="p-2 bg-belli-orange-600 rounded-lg text-white">
                 <Plane className="w-5 h-5" />
               </div>
               <div className="flex-1">
                 <h3 className="font-bold text-gray-900 flex items-center gap-2">
                   Loading for Flight {linkedFlight.flightNumber}
-                  <span className="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full font-bold">
+                  <span className="text-xs px-2 py-0.5 bg-belli-orange-100 text-belli-orange-700 rounded-full font-bold">
                     {linkedFlight.status}
                   </span>
                 </h3>
@@ -75,7 +75,7 @@ export function ULDTrolleyDetailsPanel({ trolley, onClose }: ULDTrolleyDetailsPa
                 <p className="text-sm text-gray-700">
                   <span className="font-bold">Departure:</span> {new Date(linkedFlight.departureTime).toLocaleString()}
                 </p>
-                <div className="mt-2 flex items-center gap-2 text-xs text-blue-700">
+                <div className="mt-2 flex items-center gap-2 text-xs text-belli-orange-700">
                   <TrendingUp className="w-3.5 h-3.5" />
                   <span className="font-bold">This ULD's cargo will be loaded onto this flight</span>
                 </div>

@@ -15,16 +15,16 @@ export function TruckListPanel({ trucks, onClose }: TruckListPanelProps) {
   }
   const getStatusColor = (status: SimulatedTruck['status']) => {
     switch (status) {
-      case 'arriving': return 'bg-blue-500'
-      case 'unloading': return 'bg-blue-400'
-      case 'departing': return 'bg-blue-600'
+      case 'arriving': return 'bg-belli-orange-500'
+      case 'unloading': return 'bg-belli-orange-400'
+      case 'departing': return 'bg-belli-orange-600'
       case 'gone': return 'bg-gray-500'
       default: return 'bg-gray-500'
     }
   }
 
   const getTypeColor = (type: SimulatedTruck['type']) => {
-    return type === 'incoming' ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800'
+    return type === 'incoming' ? 'bg-belli-orange-100 text-belli-orange-800' : 'bg-gray-100 text-gray-800'
   }
 
   return (

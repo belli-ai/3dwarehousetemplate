@@ -16,25 +16,25 @@ export function FlightListPanel({ title, flights, onClose }: FlightListPanelProp
   }
   const getStatusColor = (status: CargoFlight['status']) => {
     switch (status) {
-      case 'INBOUND': return 'bg-blue-500'
-      case 'ARRIVED': return 'bg-blue-600'
-      case 'UNLOADING': return 'bg-blue-400'
-      case 'LOADING': return 'bg-blue-500'
+      case 'INBOUND': return 'bg-belli-orange-500'
+      case 'ARRIVED': return 'bg-belli-orange-600'
+      case 'UNLOADING': return 'bg-belli-orange-400'
+      case 'LOADING': return 'bg-belli-orange-500'
       default: return 'bg-gray-500'
     }
   }
 
   return (
     <div className="fixed top-20 right-4 w-96 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl z-[100] max-h-[80vh] overflow-y-auto border border-gray-200">
-      <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-blue-700 text-white p-5 rounded-t-xl">
+      <div className="sticky top-0 bg-gradient-to-r from-belli-orange-600 to-belli-red-500 text-white p-5 rounded-t-xl">
         <div className="flex justify-between items-start">
           <div>
             <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
-            <p className="text-sm text-blue-100 font-medium mt-1">{flights.length} flights</p>
+            <p className="text-sm text-orange-100 font-medium mt-1">{flights.length} flights</p>
           </div>
           <button
             onClick={onClose}
-            className="text-white hover:text-blue-200 transition-colors p-1 hover:bg-white/10 rounded-lg"
+            className="text-white hover:text-orange-200 transition-colors p-1 hover:bg-white/10 rounded-lg"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -46,7 +46,7 @@ export function FlightListPanel({ title, flights, onClose }: FlightListPanelProp
         {flights.map((flight) => (
           <div
             key={flight.flightNumber}
-            className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-4 border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all cursor-pointer"
+            className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-4 border border-gray-200 hover:border-belli-orange-400 hover:shadow-md transition-all cursor-pointer"
             onClick={() => handleFlightClick(flight.flightNumber)}
           >
             <div className="flex justify-between items-start mb-3">
@@ -75,7 +75,7 @@ export function FlightListPanel({ title, flights, onClose }: FlightListPanelProp
               <p className="text-sm font-semibold text-gray-900">{flight.ulds.length} containers</p>
             </div>
 
-            <p className="text-xs text-blue-600 font-semibold mt-2">Click to view details →</p>
+            <p className="text-xs text-belli-orange-600 font-semibold mt-2">Click to view details →</p>
           </div>
         ))}
       </div>

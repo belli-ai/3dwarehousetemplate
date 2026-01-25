@@ -14,7 +14,7 @@ function StatusBadge({ status }: { status: string }) {
   const getStatusColor = (status: string) => {
     switch (status.toLowerCase()) {
       case 'inbound':
-        return 'bg-blue-100 text-blue-700'
+        return 'bg-belli-orange-100 text-belli-orange-700'
       case 'arrived':
         return 'bg-green-100 text-green-700'
       case 'unloading':
@@ -24,7 +24,7 @@ function StatusBadge({ status }: { status: string }) {
       case 'departed':
         return 'bg-gray-100 text-gray-700'
       case 'at_dock':
-        return 'bg-blue-100 text-blue-700'
+        return 'bg-belli-orange-100 text-belli-orange-700'
       case 'unloading':
         return 'bg-yellow-100 text-yellow-700'
       case 'departing':
@@ -75,11 +75,11 @@ export function UnifiedDetailPanel() {
 
     return (
       <div className="fixed top-20 right-4 w-96 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl z-[110] max-h-[80vh] overflow-y-auto border border-gray-200">
-        <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-blue-700 text-white p-5 rounded-t-xl">
+        <div className="sticky top-0 bg-gradient-to-r from-belli-orange-600 to-belli-red-500 text-white p-5 rounded-t-xl">
           <div className="flex justify-between items-start">
             <div>
               <h2 className="text-2xl font-bold tracking-tight">{selectedFlight.flightNumber}</h2>
-              <p className="text-sm text-blue-100 font-medium mt-1">{selectedFlight.aircraft}</p>
+              <p className="text-sm text-orange-100 font-medium mt-1">{selectedFlight.aircraft}</p>
             </div>
             <button
               onClick={handleClose}
@@ -116,9 +116,9 @@ export function UnifiedDetailPanel() {
           {/* Cargo Summary */}
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-blue-50 p-3 rounded-lg">
-              <Package className="w-5 h-5 text-blue-600 mb-2" />
+              <Package className="w-5 h-5 text-belli-orange-600 mb-2" />
               <p className="text-2xl font-bold text-blue-900">{totalPackages}</p>
-              <p className="text-xs text-blue-700">Packages</p>
+              <p className="text-xs text-belli-orange-700">Packages</p>
             </div>
             <div className="bg-green-50 p-3 rounded-lg">
               <TrendingUp className="w-5 h-5 text-green-600 mb-2" />
@@ -213,9 +213,9 @@ export function UnifiedDetailPanel() {
           {/* Cargo Summary */}
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-blue-50 p-3 rounded-lg">
-              <Package className="w-5 h-5 text-blue-600 mb-2" />
+              <Package className="w-5 h-5 text-belli-orange-600 mb-2" />
               <p className="text-2xl font-bold text-blue-900">{selectedTruck.cargo.length}</p>
-              <p className="text-xs text-blue-700">Packages</p>
+              <p className="text-xs text-belli-orange-700">Packages</p>
             </div>
             <div className="bg-green-50 p-3 rounded-lg">
               <TrendingUp className="w-5 h-5 text-green-600 mb-2" />
@@ -278,14 +278,14 @@ export function UnifiedDetailPanel() {
 
           {/* Flight Connection */}
           {selectedTrolley.flightNumber && (
-            <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+            <div className="bg-blue-50 p-4 rounded-lg border border-belli-orange-200">
               <h4 className="text-sm font-semibold text-blue-900 mb-2 flex items-center gap-2">
                 <Plane className="w-4 h-4" />
                 Assigned Flight
               </h4>
               <div className="flex items-center justify-between">
-                <span className="font-mono font-bold text-blue-700">{selectedTrolley.flightNumber}</span>
-                <span className="text-xs text-blue-600">Departure</span>
+                <span className="font-mono font-bold text-belli-orange-700">{selectedTrolley.flightNumber}</span>
+                <span className="text-xs text-belli-orange-600">Departure</span>
               </div>
             </div>
           )}
@@ -301,9 +301,9 @@ export function UnifiedDetailPanel() {
           {/* Cargo Summary */}
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-blue-50 p-3 rounded-lg">
-              <Package className="w-5 h-5 text-blue-600 mb-2" />
+              <Package className="w-5 h-5 text-belli-orange-600 mb-2" />
               <p className="text-2xl font-bold text-blue-900">{selectedTrolley.packages.length}</p>
-              <p className="text-xs text-blue-700">Packages</p>
+              <p className="text-xs text-belli-orange-700">Packages</p>
             </div>
             <div className="bg-green-50 p-3 rounded-lg">
               <TrendingUp className="w-5 h-5 text-green-600 mb-2" />

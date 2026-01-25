@@ -20,7 +20,7 @@ export function TruckDetailsPanel({ truck, onClose }: TruckDetailsPanelProps) {
         label: 'Incoming',
         description: 'Freight Forwarder → Warehouse → Loading to Aircraft',
         icon: '📦➡️🏢',
-        color: 'bg-blue-100 text-blue-800',
+        color: 'bg-belli-orange-100 text-belli-orange-800',
       }
     } else {
       return {
@@ -71,7 +71,7 @@ export function TruckDetailsPanel({ truck, onClose }: TruckDetailsPanelProps) {
         {/* Cargo Flow - Interconnected Info */}
         <div className="mb-5 p-4 bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-300 rounded-lg">
           <div className="flex items-start gap-3">
-            <div className={`p-2 rounded-lg text-white ${truck.type === 'incoming' ? 'bg-blue-600' : 'bg-purple-600'}`}>
+            <div className={`p-2 rounded-lg text-white ${truck.type === 'incoming' ? 'bg-belli-orange-600' : 'bg-purple-600'}`}>
               {truck.type === 'incoming' ? <Warehouse className="w-5 h-5" /> : <Plane className="w-5 h-5" />}
             </div>
             <div className="flex-1">
@@ -81,9 +81,9 @@ export function TruckDetailsPanel({ truck, onClose }: TruckDetailsPanelProps) {
               {truck.type === 'incoming' ? (
                 <>
                   <p className="text-sm text-gray-700 mt-2 font-medium">
-                    1️⃣ Freight Forwarder/Agent → 2️⃣ <span className="text-blue-700 font-bold">Warehouse (Current)</span> → 3️⃣ ULD → 4️⃣ Aircraft Departure
+                    1️⃣ Freight Forwarder/Agent → 2️⃣ <span className="text-belli-orange-700 font-bold">Warehouse (Current)</span> → 3️⃣ ULD → 4️⃣ Aircraft Departure
                   </p>
-                  <div className="mt-2 flex items-center gap-2 text-xs text-blue-700">
+                  <div className="mt-2 flex items-center gap-2 text-xs text-belli-orange-700">
                     <TrendingUp className="w-3.5 h-3.5" />
                     <span className="font-bold">After unloading, cargo will be processed at CHS 7 Build-up area and loaded onto ULDs for departure flights</span>
                   </div>

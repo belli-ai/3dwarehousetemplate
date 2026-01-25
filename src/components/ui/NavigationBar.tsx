@@ -81,7 +81,7 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
                 onClick={() => handleViewClick('airport')}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all ${
                   activeView === 'airport'
-                    ? 'bg-[#3B82F6] text-white shadow-medium'
+                    ? 'bg-belli-orange-500 text-white shadow-medium'
                     : 'bg-white text-gray-700 hover:bg-gray-50 shadow-soft border border-gray-200'
                 }`}
               >
@@ -93,7 +93,7 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
                 onClick={() => handleViewClick('warehouse')}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all ${
                   activeView === 'exterior'
-                    ? 'bg-[#3B82F6] text-white shadow-medium'
+                    ? 'bg-belli-orange-500 text-white shadow-medium'
                     : 'bg-white text-gray-700 hover:bg-gray-50 shadow-soft border border-gray-200'
                 }`}
               >
@@ -105,7 +105,7 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
                 onClick={() => handleViewClick('interior')}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all ${
                   activeView === 'interior'
-                    ? 'bg-[#3B82F6] text-white shadow-medium'
+                    ? 'bg-belli-orange-500 text-white shadow-medium'
                     : 'bg-white text-gray-700 hover:bg-gray-50 shadow-soft border border-gray-200'
                 }`}
               >
@@ -116,7 +116,7 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
               {/* Cargo Tracking Button */}
               <button
                 onClick={() => setShowCargoTracking(true)}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-medium hover:from-blue-700 hover:to-blue-800"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all bg-gradient-to-r from-belli-orange-600 to-belli-red-500 text-white shadow-medium hover:from-blue-700 hover:to-blue-800"
               >
                 <Package className="w-4 h-4" />
                 <span>Cargo Tracking</span>

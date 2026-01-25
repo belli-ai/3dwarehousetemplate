@@ -38,7 +38,7 @@ export function DataStatsOverlay() {
     <div className="fixed top-1/2 left-4 -translate-y-1/2 z-40 pointer-events-none">
       <div className="bg-white/90 backdrop-blur-md rounded-xl shadow-lg border border-gray-200 p-4 pointer-events-auto w-80">
         <h3 className="text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
-          <TrendingUp className="w-4 h-4 text-blue-600" />
+          <TrendingUp className="w-4 h-4 text-belli-orange-600" />
           Live Operations Dashboard
         </h3>
         

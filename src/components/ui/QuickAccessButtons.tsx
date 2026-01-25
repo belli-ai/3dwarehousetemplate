@@ -54,7 +54,7 @@ export function QuickAccessButtons({}: QuickAccessButtonsProps) {
           onClick={() => handleTogglePanel('flight-list-arrivals')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 ${
             isOpen('flight-list-arrivals')
-              ? 'bg-blue-600 text-white shadow-md'
+              ? 'bg-belli-orange-600 text-white shadow-md'
               : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
           }`}
           title="View Arrival Flights"
@@ -62,7 +62,7 @@ export function QuickAccessButtons({}: QuickAccessButtonsProps) {
           <Plane className="w-3.5 h-3.5" />
           <span className="text-xs font-semibold">Arrivals</span>
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
-            isOpen('flight-list-arrivals') ? 'bg-white/20' : 'bg-blue-100 text-blue-700'
+            isOpen('flight-list-arrivals') ? 'bg-white/20' : 'bg-belli-orange-100 text-belli-orange-700'
           }`}>
             {arrivalCount}
           </span>
@@ -75,7 +75,7 @@ export function QuickAccessButtons({}: QuickAccessButtonsProps) {
           onClick={() => handleTogglePanel('flight-list-departures')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 ${
             isOpen('flight-list-departures')
-              ? 'bg-blue-600 text-white shadow-md'
+              ? 'bg-belli-orange-600 text-white shadow-md'
               : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
           }`}
           title="View Departure Flights"
@@ -83,7 +83,7 @@ export function QuickAccessButtons({}: QuickAccessButtonsProps) {
           <Plane className="w-3.5 h-3.5 rotate-45" />
           <span className="text-xs font-semibold">Departures</span>
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
-            isOpen('flight-list-departures') ? 'bg-white/20' : 'bg-blue-100 text-blue-700'
+            isOpen('flight-list-departures') ? 'bg-white/20' : 'bg-belli-orange-100 text-belli-orange-700'
           }`}>
             {departureCount}
           </span>
@@ -117,7 +117,7 @@ export function QuickAccessButtons({}: QuickAccessButtonsProps) {
           onClick={() => handleTogglePanel('uld-list')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 ${
             isOpen('uld-list')
-              ? 'bg-blue-600 text-white shadow-md'
+              ? 'bg-belli-orange-600 text-white shadow-md'
               : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
           }`}
           title="View ULDs"
@@ -125,7 +125,7 @@ export function QuickAccessButtons({}: QuickAccessButtonsProps) {
           <Package className="w-3.5 h-3.5" />
           <span className="text-xs font-semibold">ULDs</span>
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
-            isOpen('uld-list') ? 'bg-white/20' : 'bg-blue-100 text-blue-700'
+            isOpen('uld-list') ? 'bg-white/20' : 'bg-belli-orange-100 text-belli-orange-700'
           }`}>
             {trolleyCount}
           </span>

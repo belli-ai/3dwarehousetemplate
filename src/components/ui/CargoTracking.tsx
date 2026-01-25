@@ -15,15 +15,15 @@ interface CargoTrackingProps {
 }
 
 const STATUS_CONFIG: Record<CargoStatus, { label: string; color: string }> = {
-  'arriving': { label: 'Arriving', color: 'bg-blue-500' },
-  'unloading-plane': { label: 'Unloading', color: 'bg-blue-400' },
-  'customs-import': { label: 'Import Customs', color: 'bg-blue-600' },
-  'in-warehouse': { label: 'In Warehouse', color: 'bg-blue-500' },
-  'customs-export': { label: 'Export Customs', color: 'bg-blue-600' },
-  'loading-truck': { label: 'Loading Truck', color: 'bg-blue-400' },
-  'in-transit-truck': { label: 'In Transit', color: 'bg-blue-500' },
+  'arriving': { label: 'Arriving', color: 'bg-belli-orange-500' },
+  'unloading-plane': { label: 'Unloading', color: 'bg-belli-orange-400' },
+  'customs-import': { label: 'Import Customs', color: 'bg-belli-orange-600' },
+  'in-warehouse': { label: 'In Warehouse', color: 'bg-belli-orange-500' },
+  'customs-export': { label: 'Export Customs', color: 'bg-belli-orange-600' },
+  'loading-truck': { label: 'Loading Truck', color: 'bg-belli-orange-400' },
+  'in-transit-truck': { label: 'In Transit', color: 'bg-belli-orange-500' },
   'delivered': { label: 'Delivered', color: 'bg-gray-600' },
-  'loading-plane': { label: 'Loading Plane', color: 'bg-blue-400' },
+  'loading-plane': { label: 'Loading Plane', color: 'bg-belli-orange-400' },
   'departed': { label: 'Departed', color: 'bg-gray-500' },
 }
 
@@ -81,10 +81,10 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-7xl h-[90vh] flex flex-col overflow-hidden">
         {/* Header - Compact */}
-        <div className="bg-gradient-to-r from-ana-blue to-blue-600 text-white p-3 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-belli-orange-600 to-blue-600 text-white p-3 flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold">Cargo Tracking System</h2>
-            <p className="text-xs text-blue-100">Real-time AWB tracking</p>
+            <p className="text-xs text-orange-100">Real-time AWB tracking</p>
           </div>
           <button
             onClick={onClose}
@@ -97,22 +97,22 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
         {/* Stats Bar - Compact */}
         <div className="grid grid-cols-4 gap-2 px-3 py-2 bg-gray-50 border-b">
           <StatCard
-            icon={<PackageIcon className="w-4 h-4 text-blue-600" />}
+            icon={<PackageIcon className="w-4 h-4 text-belli-orange-600" />}
             label="Total"
             value={stats.totalPackages}
           />
           <StatCard
-            icon={<TrendingDown className="w-4 h-4 text-blue-600" />}
+            icon={<TrendingDown className="w-4 h-4 text-belli-orange-600" />}
             label="Inbound"
             value={stats.inboundToday}
           />
           <StatCard
-            icon={<TrendingUp className="w-4 h-4 text-blue-600" />}
+            icon={<TrendingUp className="w-4 h-4 text-belli-orange-600" />}
             label="Outbound"
             value={stats.outboundToday}
           />
           <StatCard
-            icon={<Warehouse className="w-4 h-4 text-blue-600" />}
+            icon={<Warehouse className="w-4 h-4 text-belli-orange-600" />}
             label="Warehouse"
             value={stats.inWarehouse}
           />
@@ -171,11 +171,11 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
                 placeholder="Search by AWB, shipper, consignee, or location..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-8 pr-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-belli-orange-500 focus:border-transparent"
               />
             </div>
             <div className="text-xs text-gray-600 whitespace-nowrap">
-              <span className="font-semibold text-blue-600">{filteredPackages.length}</span> packages
+              <span className="font-semibold text-belli-orange-600">{filteredPackages.length}</span> packages
             </div>
           </div>
         </div>
@@ -202,7 +202,7 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
                   onClick={() => setSelectedPackage(pkg)}
                   className="hover:bg-blue-50 cursor-pointer transition-colors"
                 >
-                  <td className="px-4 py-3 text-sm font-mono font-semibold text-blue-600">{pkg.awb}</td>
+                  <td className="px-4 py-3 text-sm font-mono font-semibold text-belli-orange-600">{pkg.awb}</td>
                   <td className="px-4 py-3">
                     <StatusBadge status={pkg.status} />
                   </td>
@@ -276,14 +276,14 @@ function StageCard({
     <button
       onClick={onClick}
       className={`flex items-center justify-between px-3 py-2 rounded-lg transition-all duration-200 ${
-        isActive ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-gray-700 hover:bg-gray-100'
+        isActive ? 'bg-belli-orange-600 text-white shadow-md' : 'bg-white text-gray-700 hover:bg-gray-100'
       } border border-gray-200`}
     >
       <span className="text-xs font-semibold">{stage}</span>
       <p className={`text-2xl font-bold ${isActive ? 'text-white' : 'text-gray-900'}`}>
         {count}
       </p>
-      <p className={`text-xs ${isActive ? 'text-blue-100' : 'text-gray-500'}`}>
+      <p className={`text-xs ${isActive ? 'text-orange-100' : 'text-gray-500'}`}>
         packages
       </p>
     </button>
@@ -305,7 +305,7 @@ function StageButton({
     <button
       onClick={onClick}
       className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
-        isActive ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100'
+        isActive ? 'bg-belli-orange-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100'
       } border border-gray-200`}
     >
       {stage} ({count})
@@ -327,7 +327,7 @@ function PackageDetailModal({ package: pkg, onClose }: { package: Package; onClo
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-auto" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
-        <div className="bg-gradient-to-r from-ana-blue to-blue-600 text-white p-6">
+        <div className="bg-gradient-to-r from-belli-orange-600 to-blue-600 text-white p-6">
           <div className="flex items-start justify-between">
             <div>
               <h3 className="text-2xl font-bold mb-1">Package Details</h3>

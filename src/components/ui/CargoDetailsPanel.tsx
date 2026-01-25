@@ -23,15 +23,15 @@ export function CargoDetailsPanel({ flight, onClose }: CargoDetailsPanelProps) {
 
   return (
     <div className="fixed top-20 right-4 w-96 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl z-[100] max-h-[80vh] overflow-y-auto border border-gray-200">
-      <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-blue-700 text-white p-5 rounded-t-xl">
+      <div className="sticky top-0 bg-gradient-to-r from-belli-orange-600 to-belli-red-500 text-white p-5 rounded-t-xl">
         <div className="flex justify-between items-start">
           <div>
             <h2 className="text-2xl font-bold tracking-tight">{flight.flightNumber}</h2>
-            <p className="text-sm text-blue-100 font-medium mt-1">{flight.aircraft}</p>
+            <p className="text-sm text-orange-100 font-medium mt-1">{flight.aircraft}</p>
           </div>
           <button
             onClick={onClose}
-            className="text-white hover:text-blue-200 transition-colors p-1 hover:bg-white/10 rounded-lg"
+            className="text-white hover:text-orange-200 transition-colors p-1 hover:bg-white/10 rounded-lg"
             aria-label="Close"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -56,7 +56,7 @@ export function CargoDetailsPanel({ flight, onClose }: CargoDetailsPanelProps) {
         {(isArrival || isDeparture) && (
           <div className="mb-5 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-300 rounded-lg">
             <div className="flex items-start gap-3">
-              <div className="p-2 bg-blue-600 rounded-lg text-white">
+              <div className="p-2 bg-belli-orange-600 rounded-lg text-white">
                 {isArrival ? <Warehouse className="w-5 h-5" /> : <Package className="w-5 h-5" />}
               </div>
               <div className="flex-1">
@@ -64,9 +64,9 @@ export function CargoDetailsPanel({ flight, onClose }: CargoDetailsPanelProps) {
                   <>
                     <h3 className="font-bold text-gray-900">Arrival Cargo Flow</h3>
                     <p className="text-sm text-gray-700 mt-2 font-medium">
-                      1️⃣ <span className="text-blue-700 font-bold">Aircraft (Current)</span> → 2️⃣ Warehouse Processing → 3️⃣ Outgoing Trucks → 4️⃣ Customer Distribution
+                      1️⃣ <span className="text-belli-orange-700 font-bold">Aircraft (Current)</span> → 2️⃣ Warehouse Processing → 3️⃣ Outgoing Trucks → 4️⃣ Customer Distribution
                     </p>
-                    <div className="mt-2 flex items-center gap-2 text-xs text-blue-700">
+                    <div className="mt-2 flex items-center gap-2 text-xs text-belli-orange-700">
                       <TrendingUp className="w-3.5 h-3.5" />
                       <span className="font-bold">Cargo will be unloaded, processed at warehouse, and distributed to customers</span>
                     </div>
@@ -82,7 +82,7 @@ export function CargoDetailsPanel({ flight, onClose }: CargoDetailsPanelProps) {
                       )}
                     </h3>
                     <p className="text-sm text-gray-700 mt-2 font-medium">
-                      1️⃣ Incoming Trucks → 2️⃣ Warehouse Processing → 3️⃣ ULDs (CHS 7) → 4️⃣ <span className="text-blue-700 font-bold">Aircraft Loading (Current)</span>
+                      1️⃣ Incoming Trucks → 2️⃣ Warehouse Processing → 3️⃣ ULDs (CHS 7) → 4️⃣ <span className="text-belli-orange-700 font-bold">Aircraft Loading (Current)</span>
                     </p>
                     {linkedTrolleys.length > 0 && (
                       <div className="mt-2 p-2 bg-green-50 rounded-lg">
@@ -137,7 +137,7 @@ export function CargoDetailsPanel({ flight, onClose }: CargoDetailsPanelProps) {
                   <p className="text-xs text-gray-500 font-medium mt-0.5">Type: {uld.type}</p>
                 </div>
                 <span className={`px-2.5 py-1 rounded-md text-xs font-bold ${
-                  uld.status === 'LOADED' ? 'bg-blue-100 text-blue-800' :
+                  uld.status === 'LOADED' ? 'bg-belli-orange-100 text-belli-orange-800' :
                   uld.status === 'UNLOADING' ? 'bg-yellow-100 text-yellow-800' :
                   'bg-gray-100 text-gray-700'
                 }`}>

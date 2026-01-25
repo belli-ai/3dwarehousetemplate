@@ -20,7 +20,7 @@ export function ULDPanel({ isOpen = true, onClose }: ULDPanelProps) {
       {/* Navy Header */}
       <div className="navy-header px-6 py-4 flex items-center justify-between">
         <div>
-          <div className="text-xs text-blue-200 font-medium mb-1">ULD CONTAINER</div>
+          <div className="text-xs text-orange-200 font-medium mb-1">ULD CONTAINER</div>
           <div className="text-xl font-bold text-white">AKE68912NH</div>
         </div>
         {onClose && (
