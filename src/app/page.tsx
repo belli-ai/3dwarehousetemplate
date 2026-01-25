@@ -70,11 +70,11 @@ function MainContent() {
         )}
       </div>
 
-      {/* Quick Access Buttons - Always visible on ALL pages */}
-      <QuickAccessButtons />
+      {/* Quick Access Buttons - Hide in layout view */}
+      {viewMode.viewMode !== 'layout' && <QuickAccessButtons />}
 
-      {/* Data Stats Overlay - Live operational metrics */}
-      <DataStatsOverlay />
+      {/* Data Stats Overlay - Live operational metrics - Hide in layout view */}
+      {viewMode.viewMode !== 'layout' && <DataStatsOverlay />}
 
       {/* UNIFIED DETAIL PANEL - Shows flight, truck, or ULD details in one panel */}
       <UnifiedDetailPanel />
