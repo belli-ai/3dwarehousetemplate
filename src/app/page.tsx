@@ -19,6 +19,7 @@ import { DataStatsOverlay } from '@/components/ui/DataStatsOverlay'
 import { FlightListPanel } from '@/components/ui/FlightListPanel'
 import { TruckListPanel } from '@/components/ui/TruckListPanel'
 import { ULDTrolleyListPanel } from '@/components/ui/ULDTrolleyListPanel'
+import { LayoutEditor } from '@/components/layout/LayoutEditor'
 import { useCargoFlightStore } from '@/lib/stores/useCargoFlightStore'
 import { useTruckStore } from '@/lib/stores/truckStore'
 import { useUnifiedCargoStore } from '@/lib/stores/unifiedCargoStore'
@@ -58,10 +59,12 @@ function MainContent() {
       {/* Rachata Navigation Bar */}
       <NavigationBar />
       
-      {/* Conditionally render Airport or Warehouse Scene */}
+      {/* Conditionally render Airport, Warehouse, or Layout Editor Scene */}
       <div className="absolute inset-0 pt-16 z-0">
         {viewMode.viewMode === 'airport' ? (
           <AirportScene />
+        ) : viewMode.viewMode === 'layout' ? (
+          <LayoutEditor />
         ) : (
           <WarehouseSceneWrapper />
         )}

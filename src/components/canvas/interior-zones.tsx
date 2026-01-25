@@ -5,6 +5,7 @@ import { MeshStandardMaterial } from 'three'
 import { ZoneBlock } from './zone-block'
 import { ZoneLabel } from './zone-label'
 import { cargoBuilding8, cargoBuilding7, zoneBoundaries } from '@/lib/warehouse-data'
+import { useLayoutStore, getZonesByBuilding } from '@/lib/stores/layoutStore'
 import type { Zone } from '@/lib/types'
 import type { ViewMode } from '@/lib/types'
 
@@ -15,6 +16,31 @@ type InteriorZonesProps = {
 }
 
 export function InteriorZones({ viewMode, onZoneSelect, selectedZoneId }: InteriorZonesProps) {
+  // Get zones from layout store (editable) instead of static data
+  const { zones: editableZones, buildings } = useLayoutStore()
+  
+  // Get zones for each building from the editable store
+  const building8Zones = useMemo(() => 
+    getZonesByBuilding(editableZones, 'building-8'),
+    [editableZones]
+  )
+  
+  const building7Zones = useMemo(() => 
+    getZonesByBuilding(editableZones, 'building-7'),
+    [editableZones]
+  )
+  
+  // Get building positions (use editable buildings if available)
+  const building8Position = useMemo(() => {
+    const b = buildings.find(b => b.id === 'building-8')
+    return b?.position || cargoBuilding8.position
+  }, [buildings])
+  
+  const building7Position = useMemo(() => {
+    const b = buildings.find(b => b.id === 'building-7')
+    return b?.position || cargoBuilding7.position
+  }, [buildings])
+
   const handleZoneClick = (zone: Zone) => {
     onZoneSelect(zone)
   }
@@ -25,12 +51,12 @@ export function InteriorZones({ viewMode, onZoneSelect, selectedZoneId }: Interi
 
   return (
     <group>
-      {/* Cargo Building 8 zones */}
-      {cargoBuilding8.interior.zones.map((zone) => (
+      {/* Cargo Building 8 zones - from editable store */}
+      {building8Zones.map((zone) => (
         <group key={zone.id}>
           <ZoneBlock
             zone={zone}
-            buildingPosition={cargoBuilding8.position}
+            buildingPosition={building8Position}
             viewMode={viewMode}
             isSelected={zone.id === selectedZoneId}
             onHover={handleZoneHover}
@@ -38,19 +64,19 @@ export function InteriorZones({ viewMode, onZoneSelect, selectedZoneId }: Interi
           />
           <ZoneLabel
             zone={zone}
-            buildingPosition={cargoBuilding8.position}
+            buildingPosition={building8Position}
             viewMode={viewMode}
             onClick={handleZoneClick}
           />
         </group>
       ))}
       
-      {/* Cargo Building 7 zones */}
-      {cargoBuilding7.interior.zones.map((zone) => (
+      {/* Cargo Building 7 zones - from editable store */}
+      {building7Zones.map((zone) => (
         <group key={zone.id}>
           <ZoneBlock
             zone={zone}
-            buildingPosition={cargoBuilding7.position}
+            buildingPosition={building7Position}
             viewMode={viewMode}
             isSelected={zone.id === selectedZoneId}
             onHover={handleZoneHover}
@@ -58,7 +84,7 @@ export function InteriorZones({ viewMode, onZoneSelect, selectedZoneId }: Interi
           />
           <ZoneLabel
             zone={zone}
-            buildingPosition={cargoBuilding7.position}
+            buildingPosition={building7Position}
             viewMode={viewMode}
             onClick={handleZoneClick}
           />
@@ -67,14 +93,14 @@ export function InteriorZones({ viewMode, onZoneSelect, selectedZoneId }: Interi
       
       {/* Zone boundaries for Building 8 - 外観モードのみ */}
       {viewMode === 'exterior' && (
-        <ZoneBoundaries buildingPosition={cargoBuilding8.position} />
+        <ZoneBoundaries buildingPosition={building8Position} />
       )}
       
       {/* Interior mode: add floor boundary lines */}
       {viewMode === 'interior' && (
         <>
-          <FloorBoundaryLines buildingPosition={cargoBuilding8.position} />
-          <FloorBoundaryLines buildingPosition={cargoBuilding7.position} />
+          <FloorBoundaryLines buildingPosition={building8Position} />
+          <FloorBoundaryLines buildingPosition={building7Position} />
         </>
       )}
     </group>

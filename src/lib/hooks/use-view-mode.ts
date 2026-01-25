@@ -22,6 +22,11 @@ export function useViewMode() {
     setTargetBuildingId(buildingId || null)
   }, [])
 
+  const setLayout = useCallback(() => {
+    setViewMode('layout')
+    setTargetBuildingId(null)
+  }, [])
+
   const enterBuilding = useCallback((buildingId: string) => {
     setViewMode('interior')
     setTargetBuildingId(buildingId)
@@ -34,6 +39,7 @@ export function useViewMode() {
     setAirport,
     setExterior,
     setInterior,
+    setLayout,
     enterBuilding,
   }
 }
