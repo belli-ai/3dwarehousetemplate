@@ -48,56 +48,56 @@ export function QuickAccessButtons({}: QuickAccessButtonsProps) {
   // Show ALL buttons on ALL pages
   return (
     <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-40">
-      <div className="bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-gray-200 px-3 py-2 flex items-center gap-2">
+      <div className="bg-gray-900/95 backdrop-blur-md rounded-full shadow-2xl border border-gray-700 px-3 py-2 flex items-center gap-2">
         {/* Arrivals */}
         <button
           onClick={() => handleTogglePanel('flight-list-arrivals')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 ${
             isOpen('flight-list-arrivals')
-              ? 'bg-belli-orange-600 text-white shadow-md'
-              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ? 'bg-belli-orange-600 text-white shadow-lg shadow-belli-orange-500/50'
+              : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
           }`}
           title="View Arrival Flights"
         >
           <Plane className="w-3.5 h-3.5" />
           <span className="text-xs font-semibold">Arrivals</span>
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
-            isOpen('flight-list-arrivals') ? 'bg-white/20' : 'bg-belli-orange-100 text-belli-orange-700'
+            isOpen('flight-list-arrivals') ? 'bg-white/20' : 'bg-belli-orange-500/20 text-belli-orange-400'
           }`}>
             {arrivalCount}
           </span>
         </button>
 
-        <div className="w-px h-5 bg-gray-300" />
+        <div className="w-px h-5 bg-gray-700" />
 
         {/* Departures */}
         <button
           onClick={() => handleTogglePanel('flight-list-departures')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 ${
             isOpen('flight-list-departures')
-              ? 'bg-belli-orange-600 text-white shadow-md'
-              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ? 'bg-belli-orange-600 text-white shadow-lg shadow-belli-orange-500/50'
+              : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
           }`}
           title="View Departure Flights"
         >
           <Plane className="w-3.5 h-3.5 rotate-45" />
           <span className="text-xs font-semibold">Departures</span>
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
-            isOpen('flight-list-departures') ? 'bg-white/20' : 'bg-belli-orange-100 text-belli-orange-700'
+            isOpen('flight-list-departures') ? 'bg-white/20' : 'bg-belli-orange-500/20 text-belli-orange-400'
           }`}>
             {departureCount}
           </span>
         </button>
 
-        <div className="w-px h-5 bg-gray-300" />
+        <div className="w-px h-5 bg-gray-700" />
 
         {/* Trucks */}
         <button
           onClick={() => handleTogglePanel('truck-list')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 ${
             isOpen('truck-list')
-              ? 'bg-gray-700 text-white shadow-md'
-              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ? 'bg-gray-700 text-white shadow-lg'
+              : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
           }`}
           title="View Active Trucks"
         >
@@ -110,22 +110,22 @@ export function QuickAccessButtons({}: QuickAccessButtonsProps) {
           </span>
         </button>
 
-        <div className="w-px h-5 bg-gray-300" />
+        <div className="w-px h-5 bg-gray-700" />
 
         {/* ULD Trolleys */}
         <button
           onClick={() => handleTogglePanel('uld-list')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 ${
             isOpen('uld-list')
-              ? 'bg-belli-orange-600 text-white shadow-md'
-              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ? 'bg-belli-orange-600 text-white shadow-lg shadow-belli-orange-500/50'
+              : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
           }`}
           title="View ULDs"
         >
           <Package className="w-3.5 h-3.5" />
           <span className="text-xs font-semibold">ULDs</span>
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
-            isOpen('uld-list') ? 'bg-white/20' : 'bg-belli-orange-100 text-belli-orange-700'
+            isOpen('uld-list') ? 'bg-white/20' : 'bg-belli-orange-500/20 text-belli-orange-400'
           }`}>
             {trolleyCount}
           </span>

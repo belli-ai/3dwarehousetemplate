@@ -71,8 +71,8 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
   
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
-      {/* Main Navigation Bar */}
-      <nav className="glass-strong shadow-medium border-b border-gray-200 bg-white">
+      {/* Main Navigation Bar - Dark Theme */}
+      <nav className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 shadow-xl border-b border-gray-700">
         <div className="max-w-[1920px] mx-auto px-6 py-3">
           <div className="flex items-center justify-between">
             {/* View Navigation Buttons */}
@@ -81,8 +81,8 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
                 onClick={() => handleViewClick('airport')}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all ${
                   activeView === 'airport'
-                    ? 'bg-belli-orange-500 text-white shadow-medium'
-                    : 'bg-white text-gray-700 hover:bg-gray-50 shadow-soft border border-gray-200'
+                    ? 'bg-belli-orange-500 text-white shadow-lg shadow-belli-orange-500/50'
+                    : 'bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-700'
                 }`}
               >
                 <Plane className="w-4 h-4" />
@@ -93,8 +93,8 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
                 onClick={() => handleViewClick('warehouse')}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all ${
                   activeView === 'exterior'
-                    ? 'bg-belli-orange-500 text-white shadow-medium'
-                    : 'bg-white text-gray-700 hover:bg-gray-50 shadow-soft border border-gray-200'
+                    ? 'bg-belli-orange-500 text-white shadow-lg shadow-belli-orange-500/50'
+                    : 'bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-700'
                 }`}
               >
                 <Map className="w-4 h-4" />
@@ -105,8 +105,8 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
                 onClick={() => handleViewClick('interior')}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all ${
                   activeView === 'interior'
-                    ? 'bg-belli-orange-500 text-white shadow-medium'
-                    : 'bg-white text-gray-700 hover:bg-gray-50 shadow-soft border border-gray-200'
+                    ? 'bg-belli-orange-500 text-white shadow-lg shadow-belli-orange-500/50'
+                    : 'bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-700'
                 }`}
               >
                 <Home className="w-4 h-4" />
@@ -116,30 +116,33 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
               {/* Cargo Tracking Button */}
               <button
                 onClick={() => setShowCargoTracking(true)}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all bg-gradient-to-r from-belli-orange-600 to-belli-red-500 text-white shadow-medium hover:from-blue-700 hover:to-blue-800"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all bg-gradient-to-r from-belli-orange-600 to-belli-red-500 text-white shadow-lg shadow-belli-orange-500/50 hover:shadow-xl hover:shadow-belli-orange-500/70"
               >
                 <Package className="w-4 h-4" />
                 <span>Cargo Tracking</span>
               </button>
             </div>
             
-            {/* Live Status Badge with Date/Time */}
+            {/* Live Status Badge with Date/Time - Dark Theme */}
             <div className="flex items-center gap-3">
               {/* Date and Time */}
               <div className="text-right">
-                <div className="text-xs text-gray-500 leading-none mb-1">{currentDate}</div>
-                <div className="text-sm font-semibold text-gray-900 font-mono leading-none">{currentTime}</div>
+                <div className="text-xs text-gray-400 leading-none mb-1">{currentDate}</div>
+                <div className="text-sm font-semibold text-belli-orange-400 font-mono leading-none">{currentTime}</div>
               </div>
               
               {/* Divider */}
-              <div className="w-px h-10 bg-gray-300" />
+              <div className="w-px h-10 bg-gray-700" />
               
               {/* Live Status */}
-              <div className="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-lg shadow-soft border border-gray-200">
-                <div className="w-2 h-2 bg-green-500 rounded-full status-dot"></div>
+              <div className="flex items-center gap-2.5 px-4 py-2.5 bg-gray-800 rounded-lg border border-gray-700">
+                <div className="relative">
+                  <div className="w-2 h-2 bg-belli-orange-500 rounded-full animate-pulse"></div>
+                  <div className="absolute inset-0 w-2 h-2 bg-belli-orange-500 rounded-full animate-ping"></div>
+                </div>
                 <div className="text-right">
-                  <div className="text-xs text-gray-500 leading-none mb-0.5">Live Status</div>
-                  <div className="text-sm font-semibold text-green-600 leading-none">Operational</div>
+                  <div className="text-xs text-gray-400 leading-none mb-0.5">Live Status</div>
+                  <div className="text-sm font-semibold text-belli-orange-400 leading-none">Operational</div>
                 </div>
               </div>
             </div>

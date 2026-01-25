@@ -81,7 +81,7 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-7xl h-[90vh] flex flex-col overflow-hidden">
         {/* Header - Compact */}
-        <div className="bg-gradient-to-r from-belli-orange-600 to-blue-600 text-white p-3 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-belli-orange-600 to-belli-red-500 text-white p-3 flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold">Cargo Tracking System</h2>
             <p className="text-xs text-orange-100">Real-time AWB tracking</p>
@@ -119,7 +119,7 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
         </div>
         
         {/* Process Step Tabs - One Line Compact */}
-        <div className="px-3 py-2 bg-gradient-to-br from-blue-50 to-blue-100 border-b">
+        <div className="px-3 py-2 bg-gradient-to-br from-orange-50 to-orange-100 border-b">
           <div className="flex items-center gap-2 flex-wrap">
             <Filter className="w-3 h-3 text-gray-600" />
             <StageButton
@@ -200,7 +200,7 @@ export function CargoTracking({ onClose }: CargoTrackingProps) {
                 <tr
                   key={pkg.awb}
                   onClick={() => setSelectedPackage(pkg)}
-                  className="hover:bg-blue-50 cursor-pointer transition-colors"
+                  className="hover:bg-orange-50 cursor-pointer transition-colors"
                 >
                   <td className="px-4 py-3 text-sm font-mono font-semibold text-belli-orange-600">{pkg.awb}</td>
                   <td className="px-4 py-3">
@@ -249,7 +249,7 @@ function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string
   return (
     <div className="bg-white rounded-lg p-2 shadow-sm border border-gray-200">
       <div className="flex items-center gap-2">
-        <div className="p-1 rounded bg-blue-50">
+        <div className="p-1 rounded bg-belli-orange-50">
           {icon}
         </div>
         <div>
@@ -327,7 +327,7 @@ function PackageDetailModal({ package: pkg, onClose }: { package: Package; onClo
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-auto" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
-        <div className="bg-gradient-to-r from-belli-orange-600 to-blue-600 text-white p-6">
+        <div className="bg-gradient-to-r from-belli-orange-600 to-belli-red-500 text-white p-6">
           <div className="flex items-start justify-between">
             <div>
               <h3 className="text-2xl font-bold mb-1">Package Details</h3>

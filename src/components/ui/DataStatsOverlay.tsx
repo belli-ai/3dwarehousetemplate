@@ -36,87 +36,87 @@ export function DataStatsOverlay() {
 
   return (
     <div className="fixed top-1/2 left-4 -translate-y-1/2 z-40 pointer-events-none">
-      <div className="bg-white/90 backdrop-blur-md rounded-xl shadow-lg border border-gray-200 p-4 pointer-events-auto w-80">
-        <h3 className="text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
-          <TrendingUp className="w-4 h-4 text-belli-orange-600" />
+      <div className="bg-gray-900/95 backdrop-blur-md rounded-xl shadow-lg border border-gray-700 p-4 pointer-events-auto w-80">
+        <h3 className="text-sm font-bold text-gray-200 mb-3 flex items-center gap-2">
+          <TrendingUp className="w-4 h-4 text-belli-orange-500" />
           Live Operations Dashboard
         </h3>
         
         <div className="space-y-2">
           {/* Active Flights */}
-          <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+          <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
-              <Plane className="w-4 h-4 text-gray-600" />
+              <Plane className="w-4 h-4 text-gray-400" />
               <span className="text-xs font-medium text-gray-700">Active Flights</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-gray-900">{activeFlights}</span>
-              <span className="text-xs text-gray-500">({arrivingFlights}↓ {departingFlights}↑)</span>
+              <span className="text-sm font-bold text-gray-200">{activeFlights}</span>
+              <span className="text-xs text-gray-400">({arrivingFlights}↓ {departingFlights}↑)</span>
             </div>
           </div>
 
           {/* Active Trucks */}
-          <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+          <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
-              <Truck className="w-4 h-4 text-gray-600" />
+              <Truck className="w-4 h-4 text-gray-400" />
               <span className="text-xs font-medium text-gray-700">Active Trucks</span>
             </div>
-            <span className="text-sm font-bold text-gray-900">{activeTrucks}</span>
+            <span className="text-sm font-bold text-gray-200">{activeTrucks}</span>
           </div>
 
           {/* Active ULDs */}
-          <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+          <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
-              <Package className="w-4 h-4 text-gray-600" />
+              <Package className="w-4 h-4 text-gray-400" />
               <span className="text-xs font-medium text-gray-700">Active ULDs</span>
             </div>
-            <span className="text-sm font-bold text-gray-900">{activeULDs}</span>
+            <span className="text-sm font-bold text-gray-200">{activeULDs}</span>
           </div>
 
           {/* Total Packages */}
-          <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+          <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
-              <Package className="w-4 h-4 text-gray-600" />
+              <Package className="w-4 h-4 text-gray-400" />
               <span className="text-xs font-medium text-gray-700">Total Packages</span>
             </div>
-            <span className="text-sm font-bold text-gray-900">{stats.totalPackages}</span>
+            <span className="text-sm font-bold text-gray-200">{stats.totalPackages}</span>
           </div>
 
           {/* Packages In Transit */}
-          <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+          <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-gray-600" />
+              <Clock className="w-4 h-4 text-gray-400" />
               <span className="text-xs font-medium text-gray-700">In Transit</span>
             </div>
-            <span className="text-sm font-bold text-gray-900">{packagesInTransit}</span>
+            <span className="text-sm font-bold text-gray-200">{packagesInTransit}</span>
           </div>
 
           {/* Total Cargo Weight */}
-          <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+          <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-gray-600" />
+              <TrendingUp className="w-4 h-4 text-gray-400" />
               <span className="text-xs font-medium text-gray-700">Total Weight</span>
             </div>
-            <span className="text-sm font-bold text-gray-900">{totalCargoWeight.toFixed(0)} kg</span>
+            <span className="text-sm font-bold text-gray-200">{totalCargoWeight.toFixed(0)} kg</span>
           </div>
 
           {/* Warehouse Capacity */}
-          <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+          <div className="flex items-center justify-between p-2 bg-gray-800/50 rounded-lg">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-gray-600" />
+              <AlertTriangle className="w-4 h-4 text-gray-400" />
               <span className="text-xs font-medium text-gray-700">In Warehouse</span>
             </div>
-            <span className="text-sm font-bold text-gray-900">{stats.inWarehouse}</span>
+            <span className="text-sm font-bold text-gray-200">{stats.inWarehouse}</span>
           </div>
         </div>
 
         {/* Quick Insights */}
-        <div className="mt-3 pt-3 border-t border-gray-200">
-          <div className="flex items-center gap-2 text-xs text-gray-600">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+        <div className="mt-3 pt-3 border-t border-gray-700">
+          <div className="flex items-center gap-2 text-xs text-gray-400">
+            <div className="w-2 h-2 bg-belli-orange-500 rounded-full animate-pulse"></div>
             <span className="font-medium">System Operational</span>
           </div>
-          <div className="text-xs text-gray-500 mt-1">
+          <div className="text-xs text-gray-400 mt-1">
             {stats.inboundToday} inbound • {stats.outboundToday} outbound today
           </div>
         </div>
