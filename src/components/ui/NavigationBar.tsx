@@ -6,7 +6,7 @@
  */
 
 import { useState, useEffect } from 'react'
-import { Building2, Home, Map, Plane, Package, ArrowLeft } from 'lucide-react'
+import { Building2, Home, Map, Plane, Package } from 'lucide-react'
 import { useWarehouseContext } from '@/lib/contexts/warehouse-context'
 import { CargoTracking } from './CargoTracking'
 
@@ -75,30 +75,6 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
       <nav className="glass-strong shadow-medium border-b border-gray-200 bg-white">
         <div className="max-w-[1920px] mx-auto px-6 py-3">
           <div className="flex items-center justify-between">
-            {/* Logo Section */}
-            <div className="flex items-center gap-3">
-              {/* Back Button */}
-              <a
-                href="https://demo.belli.ai"
-                className="flex items-center justify-center p-2 hover:bg-gray-100 rounded-lg transition-colors group"
-                title="Back to Belli Demo"
-              >
-                <ArrowLeft className="w-5 h-5 text-gray-600 group-hover:text-gray-900" />
-              </a>
-              
-              <div className="flex items-center gap-2">
-                {/* ANA Logo */}
-                <div className="relative">
-                  <img src="/ana-logo.png" alt="ANA Logo" className="h-10 w-auto" />
-                </div>
-                <div>
-                  <h1 className="text-lg font-semibold text-gray-900 leading-none">
-                    ANA 3D Cargo Management System
-                  </h1>
-                </div>
-              </div>
-            </div>
-            
             {/* View Navigation Buttons */}
             <div className="flex items-center gap-2">
               <button
