@@ -4,15 +4,13 @@
 
 @layer base {
   :root {
-    /* ANA Color Palette - From Rachata Design */
-    --ana-blue: 219 100% 61%; /* #3B82F6 */
-    --ana-blue-dark: 220 85% 57%; /* #2563EB */
-    --ana-navy: 221 83% 53%; /* #1E3A8A */
-    --ana-yellow: 45 93% 47%; /* #F59E0B */
+    /* Belli.ai Color Palette */
+    --belli-orange: 16 100% 60%; /* #FF6B35 */
+    --belli-black: 0 0% 4%; /* #0A0A0A */
     
-    /* Background Colors */
-    --background: 210 20% 98%; /* #F8F9FA */
-    --foreground: 222 47% 11%; /* #1F2937 */
+    /* Background Colors - Dark Theme */
+    --background: 0 0% 4%; /* #0A0A0A */
+    --foreground: 0 0% 88%; /* #E0E0E0 */
     
     /* UI Colors */
     --card: 0 0% 100%; /* #FFFFFF */

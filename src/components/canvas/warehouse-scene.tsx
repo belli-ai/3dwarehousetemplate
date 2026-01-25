@@ -42,10 +42,10 @@ export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneP
       }}
       dpr={[1, 1.5]}
       performance={{ min: 0.5 }}
-      style={{ background: '#FAFAFA' }}
+      style={{ background: '#0A0A0A' }}
     >
       {/* Explicit background color */}
-      <color attach="background" args={['#FAFAFA']} />
+      <color attach="background" args={['#0A0A0A']} />
       
       <ViewModeController
         viewMode={viewMode}

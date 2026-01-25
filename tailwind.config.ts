@@ -9,16 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Belli.ai Brand Colors
+        // Belli.ai Brand Colors - Exact match
         'belli-orange': {
           50: '#FFF3E0',
           100: '#FFE0B2',
           200: '#FFCC80',
           300: '#FFB74D',
           400: '#FFA726',
-          500: '#FF9800',  // Main Belli orange
-          600: '#FB8C00',
-          700: '#F57C00',
+          500: '#FF6B35',  // Main Belli orange (matching their UI)
+          600: '#FF5722',
+          700: '#F4511E',
           800: '#EF6C00',
           900: '#E65100',
         },
@@ -26,6 +26,11 @@ const config: Config = {
           500: '#FF5722',  // Accent orange-red from Belli
           600: '#F4511E',
           700: '#E64A19',
+        },
+        'belli-black': {
+          DEFAULT: '#0A0A0A',  // Pure black from Belli.ai
+          light: '#1A1A1A',
+          lighter: '#2A2A2A',
         },
         // ANA Brand Colors (keeping as secondary)
         'ana-blue': '#3B82F6',

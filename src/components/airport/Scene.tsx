@@ -283,7 +283,7 @@ export function Scene() {
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.2,
         }}
-        style={{ background: '#E8F4F8' }}
+        style={{ background: '#0A0A0A' }}
       >
         <Suspense fallback={null}>
           <SceneContent 
