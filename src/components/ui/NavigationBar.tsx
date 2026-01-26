@@ -6,7 +6,7 @@
  */
 
 import { useState, useEffect } from 'react'
-import { Building2, Home, Map, Plane, Package, Settings2, PenTool } from 'lucide-react'
+import { Building2, Home, Map, Plane, Package, Settings2, PenTool, Trees } from 'lucide-react'
 import { useWarehouseContext } from '@/lib/contexts/warehouse-context'
 import { CargoTracking } from './CargoTracking'
 
@@ -58,11 +58,13 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
     if (onViewChange) {
       onViewChange(view)
     } else {
-      // Switch between airport, exterior, interior, and layout modes
+      // Switch between airport, exterior, building-exterior, interior, and layout modes
       if (view === 'airport') {
         viewMode.setAirport()
       } else if (view === 'warehouse') {
         viewMode.setExterior()
+      } else if (view === 'building-exterior') {
+        viewMode.setBuildingExterior()
       } else if (view === 'interior') {
         viewMode.setInterior('building8') // Default to building 8 interior
       } else if (view === 'layout') {
@@ -113,6 +115,19 @@ export function NavigationBar({ currentView, onViewChange }: NavigationBarProps)
               >
                 <Home className="w-4 h-4" />
                 <span>Interior</span>
+              </button>
+              
+              {/* Exterior View Button - Buildings with Roofs and Sakura Trees */}
+              <button
+                onClick={() => handleViewClick('building-exterior')}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all ${
+                  activeView === 'building-exterior'
+                    ? 'bg-belli-orange-500 text-white shadow-lg shadow-belli-orange-500/50'
+                    : 'bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-700'
+                }`}
+              >
+                <Trees className="w-4 h-4" />
+                <span>Exterior</span>
               </button>
               
               {/* Layout Editor Button */}

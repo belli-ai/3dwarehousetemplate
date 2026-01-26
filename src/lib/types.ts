@@ -1,4 +1,4 @@
-export type ViewMode = 'airport' | 'exterior' | 'interior' | 'layout'
+export type ViewMode = 'airport' | 'exterior' | 'building-exterior' | 'interior' | 'layout'
 
 export type PixelType = 'background' | 'runway' | 'building_yellow' | 'building_red' | 'apron' | 'taxiway' | 'terminal' | 'warehouse' | 'concrete' | 'grass' | 'road' | 'unknown'
 
