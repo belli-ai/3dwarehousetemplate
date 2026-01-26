@@ -12,45 +12,47 @@ interface SakuraTreeProps {
 export function SakuraTree({ position, scale = 1 }: SakuraTreeProps) {
   const groupRef = useRef<THREE.Group>(null)
   
-  // Trunk material - brown bark
+  // Trunk material - brown bark (faded)
   const trunkMaterial = useMemo(() => {
     return new THREE.MeshStandardMaterial({
-      color: '#4A3728',
+      color: '#6B5A4D',
       roughness: 0.9,
       metalness: 0,
+      transparent: true,
+      opacity: 0.5,
     })
   }, [])
   
-  // Sakura pink foliage material
+  // Sakura pink foliage material (more transparent/faded)
   const foliageMaterial = useMemo(() => {
     return new THREE.MeshStandardMaterial({
-      color: '#FFB7C5',
+      color: '#FFCDD6',
       roughness: 0.8,
       metalness: 0,
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.4,
     })
   }, [])
   
-  // Darker pink for variation
+  // Darker pink for variation (faded)
   const foliageMaterial2 = useMemo(() => {
     return new THREE.MeshStandardMaterial({
-      color: '#FF91A4',
+      color: '#FFB8C4',
       roughness: 0.8,
       metalness: 0,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.35,
     })
   }, [])
   
-  // Light pink for highlights
+  // Light pink for highlights (faded)
   const foliageMaterial3 = useMemo(() => {
     return new THREE.MeshStandardMaterial({
-      color: '#FFDCE5',
+      color: '#FFE4EA',
       roughness: 0.8,
       metalness: 0,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.3,
     })
   }, [])
   

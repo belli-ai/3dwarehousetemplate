@@ -135,44 +135,48 @@ export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneP
         onClick={viewMode.enterBuilding}
       />
       
-      {/* Sakura Trees - In exterior view, placed further from warehouses */}
+      {/* Sakura Trees - Surrounding warehouses at far edges, faded as background decoration */}
       {isExterior && (
         <>
-          {/* Sakura trees far left of Building 8 */}
-          <SakuraTree position={[-150, 0, 120]} scale={1.2} />
-          <SakuraTree position={[-160, 0, 70]} scale={1.0} />
-          <SakuraTree position={[-155, 0, 20]} scale={1.1} />
-          <SakuraTree position={[-145, 0, -30]} scale={0.9} />
-          <SakuraTree position={[-160, 0, -80]} scale={1.0} />
+          {/* Far left perimeter (west edge) */}
+          <SakuraTree position={[-220, 0, 180]} scale={1.2} />
+          <SakuraTree position={[-230, 0, 120]} scale={1.0} />
+          <SakuraTree position={[-225, 0, 60]} scale={1.1} />
+          <SakuraTree position={[-220, 0, 0]} scale={0.9} />
+          <SakuraTree position={[-230, 0, -60]} scale={1.0} />
+          <SakuraTree position={[-225, 0, -120]} scale={1.1} />
+          <SakuraTree position={[-220, 0, -180]} scale={1.0} />
           
-          {/* Sakura trees along the far front (south) */}
-          <SakuraTree position={[-100, 0, 150]} scale={1.0} />
-          <SakuraTree position={[-50, 0, 155]} scale={1.3} />
-          <SakuraTree position={[10, 0, 150]} scale={1.1} />
-          <SakuraTree position={[70, 0, 155]} scale={1.0} />
-          <SakuraTree position={[130, 0, 150]} scale={1.2} />
+          {/* Far front perimeter (south edge) */}
+          <SakuraTree position={[-150, 0, 220]} scale={1.0} />
+          <SakuraTree position={[-80, 0, 230]} scale={1.3} />
+          <SakuraTree position={[0, 0, 225]} scale={1.1} />
+          <SakuraTree position={[80, 0, 230]} scale={1.0} />
+          <SakuraTree position={[160, 0, 225]} scale={1.2} />
+          <SakuraTree position={[240, 0, 220]} scale={1.0} />
           
-          {/* Sakura trees far right of Building 7 */}
-          <SakuraTree position={[160, 0, 100]} scale={1.1} />
-          <SakuraTree position={[170, 0, 50]} scale={0.9} />
-          <SakuraTree position={[165, 0, 0]} scale={1.0} />
-          <SakuraTree position={[170, 0, -50]} scale={1.2} />
-          <SakuraTree position={[160, 0, -100]} scale={1.0} />
+          {/* Far right perimeter (east edge) - surrounding Building 7 */}
+          <SakuraTree position={[320, 0, 180]} scale={1.1} />
+          <SakuraTree position={[330, 0, 120]} scale={0.9} />
+          <SakuraTree position={[325, 0, 60]} scale={1.0} />
+          <SakuraTree position={[320, 0, 0]} scale={1.2} />
+          <SakuraTree position={[330, 0, -60]} scale={1.0} />
+          <SakuraTree position={[325, 0, -120]} scale={1.1} />
+          <SakuraTree position={[320, 0, -180]} scale={0.9} />
           
-          {/* Sakura trees at the far back (north) */}
-          <SakuraTree position={[80, 0, -140]} scale={1.0} />
-          <SakuraTree position={[30, 0, -145]} scale={1.1} />
-          <SakuraTree position={[-20, 0, -140]} scale={0.9} />
+          {/* Far back perimeter (north edge) */}
+          <SakuraTree position={[240, 0, -200]} scale={1.0} />
+          <SakuraTree position={[160, 0, -210]} scale={1.1} />
+          <SakuraTree position={[80, 0, -205]} scale={0.9} />
+          <SakuraTree position={[0, 0, -210]} scale={1.0} />
+          <SakuraTree position={[-80, 0, -200]} scale={1.2} />
+          <SakuraTree position={[-150, 0, -205]} scale={1.0} />
           
-          {/* Grove in the far corner areas */}
-          <SakuraGrove centerPosition={[-140, 0, -120]} count={4} radius={15} />
-          <SakuraGrove centerPosition={[150, 0, -130]} count={3} radius={12} />
-          
-          {/* Trees along the far right road area */}
-          <SakuraTree position={[280, 0, 80]} scale={1.1} />
-          <SakuraTree position={[290, 0, 30]} scale={1.0} />
-          <SakuraTree position={[285, 0, -20]} scale={0.9} />
-          <SakuraTree position={[290, 0, -70]} scale={1.2} />
+          {/* Corner groves - far corners */}
+          <SakuraGrove centerPosition={[-200, 0, -180]} count={4} radius={20} />
+          <SakuraGrove centerPosition={[300, 0, -180]} count={4} radius={20} />
+          <SakuraGrove centerPosition={[-200, 0, 200]} count={3} radius={18} />
+          <SakuraGrove centerPosition={[300, 0, 200]} count={3} radius={18} />
         </>
       )}
       
