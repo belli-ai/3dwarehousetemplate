@@ -25,10 +25,13 @@ import {
   RotateCcw,
   Save,
   ZoomIn,
-  ZoomOut
+  ZoomOut,
+  Building2,
+  FileUp
 } from 'lucide-react'
 import { useLayoutStore, EditableZone, ZONE_CATEGORY_COLORS } from '@/lib/stores/layoutStore'
 import { ZoneEditPanel } from './ZoneEditPanel'
+import { BuildingEditPanel } from './BuildingEditPanel'
 import type { ZoneCategory } from '@/lib/types'
 
 const SCALE = 2 // pixels per unit
@@ -71,6 +74,9 @@ export function LayoutEditor() {
   const [panStart, setPanStart] = useState({ x: 0, y: 0 })
   const [showImportModal, setShowImportModal] = useState(false)
   const [importJson, setImportJson] = useState('')
+  const [showBuildingPanel, setShowBuildingPanel] = useState(false)
+  const [selectedBuildingId, setSelectedBuildingId] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   // Convert world coordinates to canvas coordinates
   const worldToCanvas = useCallback((x: number, z: number) => ({
@@ -389,7 +395,7 @@ export function LayoutEditor() {
     URL.revokeObjectURL(url)
   }
 
-  // Import layout
+  // Import layout from JSON text
   const handleImport = () => {
     if (importJson) {
       importLayout(importJson)
@@ -398,7 +404,51 @@ export function LayoutEditor() {
     }
   }
 
+  // Import layout from file
+  const handleFileImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      const reader = new FileReader()
+      reader.onload = (event) => {
+        const content = event.target?.result as string
+        if (content) {
+          importLayout(content)
+          setShowImportModal(false)
+          setImportJson('')
+        }
+      }
+      reader.readAsText(file)
+    }
+    // Reset input so same file can be selected again
+    if (fileInputRef.current) {
+      fileInputRef.current.value = ''
+    }
+  }
+
+  // Handle building selection from canvas click
+  const handleBuildingClick = useCallback((canvasX: number, canvasY: number) => {
+    const world = canvasToWorld(canvasX, canvasY)
+    
+    for (const building of buildings) {
+      const halfWidth = building.size[0] / 2
+      const halfDepth = building.size[2] / 2
+      
+      if (
+        world.x >= building.position[0] - halfWidth &&
+        world.x <= building.position[0] + halfWidth &&
+        world.z >= building.position[2] - halfDepth &&
+        world.z <= building.position[2] + halfDepth
+      ) {
+        setSelectedBuildingId(building.id)
+        setShowBuildingPanel(true)
+        return true
+      }
+    }
+    return false
+  }, [buildings, canvasToWorld])
+
   const selectedZone = zones.find((z) => z.id === selectedZoneId)
+  const selectedBuilding = buildings.find((b) => b.id === selectedBuildingId)
 
   return (
     <div className="absolute inset-0 pt-16 flex bg-[#0A0A0A]">
@@ -450,6 +500,21 @@ export function LayoutEditor() {
         >
           <Plus className="w-5 h-5" />
         </button>
+        
+        {/* Building Edit Button - Disabled per user request */}
+        {/* <button
+          onClick={() => {
+            setSelectedBuildingId('building-8')
+            setShowBuildingPanel(true)
+            setSelectedZone(null)
+          }}
+          className={`p-2.5 rounded-lg transition-all ${
+            showBuildingPanel ? 'bg-belli-orange-500 text-white' : 'text-gray-400 hover:bg-gray-800'
+          }`}
+          title="Edit Building Walls"
+        >
+          <Building2 className="w-5 h-5" />
+        </button> */}
         
         <div className="w-8 h-px bg-gray-700 my-2" />
         
@@ -537,46 +602,98 @@ export function LayoutEditor() {
         </div>
 
         {/* Help Text */}
-        <div className="absolute top-4 left-4 bg-gray-900/95 rounded-lg px-4 py-2 border border-gray-700">
-          <p className="text-gray-400 text-sm">
+        <div className="absolute top-4 left-4 bg-gray-900/95 rounded-lg px-4 py-3 border border-gray-700">
+          <p className="text-gray-400 text-sm mb-2">
             {editMode === 'select' && 'Click to select a zone'}
             {editMode === 'move' && 'Drag zones to move them'}
             {editMode === 'resize' && 'Drag zones to resize them'}
             {editMode === 'delete' && 'Click a zone to delete it'}
             {editMode === 'draw' && 'Click and drag to draw a new zone'}
           </p>
+          <p className="text-gray-500 text-xs">
+            💡 Middle mouse button + drag to pan • Scroll to zoom
+          </p>
         </div>
       </div>
 
-      {/* Right Panel - Zone Properties */}
-      <ZoneEditPanel
-        zone={selectedZone || null}
-        onClose={() => setSelectedZone(null)}
-      />
+      {/* Right Panel - Zone or Building Properties */}
+      {showBuildingPanel ? (
+        <BuildingEditPanel
+          buildingId={selectedBuildingId}
+          onClose={() => {
+            setShowBuildingPanel(false)
+            setSelectedBuildingId(null)
+          }}
+          onSelectBuilding={(id) => setSelectedBuildingId(id)}
+        />
+      ) : (
+        <ZoneEditPanel
+          zone={selectedZone || null}
+          onClose={() => setSelectedZone(null)}
+        />
+      )}
 
       {/* Import Modal */}
       {showImportModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-gray-900 rounded-xl p-6 w-[500px] border border-gray-700">
+          <div className="bg-gray-900 rounded-xl p-6 w-[550px] border border-gray-700">
             <h3 className="text-lg font-semibold text-gray-200 mb-4">Import Layout</h3>
+            
+            {/* File Upload Section */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-400 mb-2">
+                Upload JSON File
+              </label>
+              <div 
+                className="border-2 border-dashed border-gray-700 rounded-lg p-6 text-center hover:border-belli-orange-500 transition-colors cursor-pointer"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <FileUp className="w-10 h-10 mx-auto text-gray-500 mb-2" />
+                <p className="text-gray-400 text-sm">Click to upload or drag and drop</p>
+                <p className="text-gray-500 text-xs mt-1">JSON files only</p>
+              </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json,application/json"
+                onChange={handleFileImport}
+                className="hidden"
+              />
+            </div>
+            
+            <div className="flex items-center gap-3 my-4">
+              <div className="flex-1 h-px bg-gray-700" />
+              <span className="text-gray-500 text-sm">OR</span>
+              <div className="flex-1 h-px bg-gray-700" />
+            </div>
+            
+            {/* Paste JSON Section */}
+            <label className="block text-sm font-medium text-gray-400 mb-2">
+              Paste JSON
+            </label>
             <textarea
               value={importJson}
               onChange={(e) => setImportJson(e.target.value)}
               placeholder="Paste your layout JSON here..."
-              className="w-full h-64 bg-gray-800 border border-gray-700 rounded-lg p-3 text-gray-200 text-sm font-mono"
+              className="w-full h-48 bg-gray-800 border border-gray-700 rounded-lg p-3 text-gray-200 text-sm font-mono resize-none"
             />
+            
             <div className="flex justify-end gap-3 mt-4">
               <button
-                onClick={() => setShowImportModal(false)}
+                onClick={() => {
+                  setShowImportModal(false)
+                  setImportJson('')
+                }}
                 className="px-4 py-2 rounded-lg text-gray-400 hover:bg-gray-800"
               >
                 Cancel
               </button>
               <button
                 onClick={handleImport}
-                className="px-4 py-2 rounded-lg bg-belli-orange-500 text-white hover:bg-belli-orange-600"
+                disabled={!importJson}
+                className="px-4 py-2 rounded-lg bg-belli-orange-500 text-white hover:bg-belli-orange-600 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Import
+                Import JSON
               </button>
             </div>
           </div>
