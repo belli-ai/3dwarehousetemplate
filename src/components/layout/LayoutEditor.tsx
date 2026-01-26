@@ -76,6 +76,7 @@ export function LayoutEditor() {
   const [importJson, setImportJson] = useState('')
   const [showBuildingPanel, setShowBuildingPanel] = useState(false)
   const [selectedBuildingId, setSelectedBuildingId] = useState<string | null>(null)
+  const [showResetModal, setShowResetModal] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   // Convert world coordinates to canvas coordinates
@@ -261,8 +262,9 @@ export function LayoutEditor() {
     const canvasX = e.clientX - rect.left
     const canvasY = e.clientY - rect.top
 
-    // Middle mouse button for panning
-    if (e.button === 1) {
+    // Middle mouse button or right-click for panning
+    if (e.button === 1 || e.button === 2) {
+      e.preventDefault()
       setIsPanning(true)
       setPanStart({ x: e.clientX - pan.x, y: e.clientY - pan.y })
       return
@@ -562,7 +564,7 @@ export function LayoutEditor() {
           <Upload className="w-5 h-5" />
         </button>
         <button
-          onClick={resetToDefault}
+          onClick={() => setShowResetModal(true)}
           className="p-2.5 rounded-lg text-gray-400 hover:bg-gray-800 hover:text-red-400 transition-all"
           title="Reset to Default"
         >
@@ -580,6 +582,7 @@ export function LayoutEditor() {
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
           onWheel={handleWheel}
+          onContextMenu={(e) => e.preventDefault()}
         />
 
         {/* Zoom Controls */}
@@ -611,8 +614,19 @@ export function LayoutEditor() {
             {editMode === 'draw' && 'Click and drag to draw a new zone'}
           </p>
           <p className="text-gray-500 text-xs">
-            💡 Middle mouse button + drag to pan • Scroll to zoom
+            Right-click + drag to pan • Scroll to zoom
           </p>
+        </div>
+
+        {/* Reset Button - More Visible */}
+        <div className="absolute top-4 right-4">
+          <button
+            onClick={() => setShowResetModal(true)}
+            className="px-4 py-2 bg-gray-900/95 rounded-lg text-gray-400 hover:bg-red-900/50 hover:text-red-400 border border-gray-700 hover:border-red-700 transition-all flex items-center gap-2"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span className="text-sm">Reset to Default</span>
+          </button>
         </div>
       </div>
 
@@ -694,6 +708,43 @@ export function LayoutEditor() {
                 className="px-4 py-2 rounded-lg bg-belli-orange-500 text-white hover:bg-belli-orange-600 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Import JSON
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Reset Confirmation Modal */}
+      {showResetModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-gray-900 rounded-xl p-6 w-[400px] border border-gray-700">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center">
+                <RotateCcw className="w-5 h-5 text-red-400" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-200">Reset to Default</h3>
+            </div>
+            
+            <p className="text-gray-400 text-sm mb-6">
+              This will reset the warehouse layout to the original default configuration. 
+              All your changes will be lost. This action cannot be undone.
+            </p>
+            
+            <div className="flex justify-end gap-3">
+              <button
+                onClick={() => setShowResetModal(false)}
+                className="px-4 py-2 rounded-lg text-gray-400 hover:bg-gray-800"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => {
+                  resetToDefault()
+                  setShowResetModal(false)
+                }}
+                className="px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 font-medium"
+              >
+                Reset Layout
               </button>
             </div>
           </div>
