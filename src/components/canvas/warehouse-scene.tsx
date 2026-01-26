@@ -15,7 +15,6 @@ import { AlertSystem } from './alert-system'
 import { WarehouseInteriorElements } from './warehouse-interior-elements'
 import { WarehouseStructure } from './warehouse-structure'
 import { ExteriorElements } from './exterior-elements'
-import { RoofedWarehouses } from './roofed-warehouse'
 import { SakuraTree, SakuraGrove } from './sakura-tree'
 import { cargoBuilding8, cargoBuilding7, truckYards } from '@/lib/warehouse-data'
 
@@ -27,9 +26,7 @@ interface WarehouseSceneProps {
 export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneProps = {}) {
   const { viewMode, zoneSelection, alerts } = useWarehouseContext()
   const isExterior = viewMode.viewMode === 'exterior'
-  const isBuildingExterior = viewMode.viewMode === 'building-exterior'
   const isInterior = viewMode.viewMode === 'interior'
-  const isExteriorType = isExterior || isBuildingExterior
 
   // カメラの初期位置 - 真上から見下ろすようなアングル
   const cameraPosition: [number, number, number] = [50, 200, 180]
@@ -57,7 +54,7 @@ export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneP
       />
       
       {/* Lighting */}
-      {isExteriorType ? (
+      {isExterior ? (
         <>
           <ambientLight intensity={0.9} color="#FFFFFF" />
           <directionalLight
@@ -95,10 +92,10 @@ export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneP
       )}
       
       {/* Environment for reflections - but don't use as background */}
-      {isExteriorType && <Environment preset="city" background={false} />}
+      {isExterior && <Environment preset="city" background={false} />}
       
       {/* Ground grid */}
-      {isExteriorType && (
+      {isExterior && (
         <Grid
           renderOrder={-1}
           position={[50, 0, 0]}
@@ -121,75 +118,70 @@ export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneP
       </mesh>
       
       {/* Road Network */}
-      {isExteriorType && <RoadNetwork />}
+      {isExterior && <RoadNetwork />}
       
       {/* Truck Yards */}
-      {isExteriorType && truckYards.map((yard) => (
+      {isExterior && truckYards.map((yard) => (
         <TruckYardArea key={yard.id} yard={yard} />
       ))}
       
-      {/* Buildings - Show roofed version in building-exterior mode */}
-      {isBuildingExterior ? (
-        <RoofedWarehouses />
-      ) : (
+      {/* Buildings */}
+      <CargoBuilding8
+        viewMode={viewMode.viewMode}
+        onClick={viewMode.enterBuilding}
+      />
+      <CargoBuilding7
+        viewMode={viewMode.viewMode}
+        onClick={viewMode.enterBuilding}
+      />
+      
+      {/* Sakura Trees - In exterior view, placed further from warehouses */}
+      {isExterior && (
         <>
-          <CargoBuilding8
-            viewMode={viewMode.viewMode}
-            onClick={viewMode.enterBuilding}
-          />
-          <CargoBuilding7
-            viewMode={viewMode.viewMode}
-            onClick={viewMode.enterBuilding}
-          />
+          {/* Sakura trees far left of Building 8 */}
+          <SakuraTree position={[-150, 0, 120]} scale={1.2} />
+          <SakuraTree position={[-160, 0, 70]} scale={1.0} />
+          <SakuraTree position={[-155, 0, 20]} scale={1.1} />
+          <SakuraTree position={[-145, 0, -30]} scale={0.9} />
+          <SakuraTree position={[-160, 0, -80]} scale={1.0} />
+          
+          {/* Sakura trees along the far front (south) */}
+          <SakuraTree position={[-100, 0, 150]} scale={1.0} />
+          <SakuraTree position={[-50, 0, 155]} scale={1.3} />
+          <SakuraTree position={[10, 0, 150]} scale={1.1} />
+          <SakuraTree position={[70, 0, 155]} scale={1.0} />
+          <SakuraTree position={[130, 0, 150]} scale={1.2} />
+          
+          {/* Sakura trees far right of Building 7 */}
+          <SakuraTree position={[160, 0, 100]} scale={1.1} />
+          <SakuraTree position={[170, 0, 50]} scale={0.9} />
+          <SakuraTree position={[165, 0, 0]} scale={1.0} />
+          <SakuraTree position={[170, 0, -50]} scale={1.2} />
+          <SakuraTree position={[160, 0, -100]} scale={1.0} />
+          
+          {/* Sakura trees at the far back (north) */}
+          <SakuraTree position={[80, 0, -140]} scale={1.0} />
+          <SakuraTree position={[30, 0, -145]} scale={1.1} />
+          <SakuraTree position={[-20, 0, -140]} scale={0.9} />
+          
+          {/* Grove in the far corner areas */}
+          <SakuraGrove centerPosition={[-140, 0, -120]} count={4} radius={15} />
+          <SakuraGrove centerPosition={[150, 0, -130]} count={3} radius={12} />
+          
+          {/* Trees along the far right road area */}
+          <SakuraTree position={[280, 0, 80]} scale={1.1} />
+          <SakuraTree position={[290, 0, 30]} scale={1.0} />
+          <SakuraTree position={[285, 0, -20]} scale={0.9} />
+          <SakuraTree position={[290, 0, -70]} scale={1.2} />
         </>
       )}
       
-      {/* Sakura Trees - Only in building-exterior view */}
-      {isBuildingExterior && (
-        <>
-          {/* Sakura trees around Building 8 */}
-          <SakuraTree position={[-120, 0, 100]} scale={1.2} />
-          <SakuraTree position={[-130, 0, 60]} scale={1.0} />
-          <SakuraTree position={[-120, 0, 20]} scale={1.1} />
-          <SakuraTree position={[-110, 0, -40]} scale={0.9} />
-          
-          {/* Sakura trees along the front */}
-          <SakuraTree position={[-80, 0, 110]} scale={1.0} />
-          <SakuraTree position={[-40, 0, 115]} scale={1.3} />
-          <SakuraTree position={[0, 0, 110]} scale={1.1} />
-          <SakuraTree position={[40, 0, 115]} scale={1.0} />
-          <SakuraTree position={[80, 0, 110]} scale={1.2} />
-          
-          {/* Sakura trees around Building 7 */}
-          <SakuraTree position={[130, 0, 80]} scale={1.1} />
-          <SakuraTree position={[140, 0, 40]} scale={0.9} />
-          <SakuraTree position={[130, 0, 0]} scale={1.0} />
-          <SakuraTree position={[140, 0, -40]} scale={1.2} />
-          
-          {/* Sakura trees at the back */}
-          <SakuraTree position={[80, 0, -110]} scale={1.0} />
-          <SakuraTree position={[40, 0, -105]} scale={1.1} />
-          <SakuraTree position={[0, 0, -50]} scale={0.9} />
-          
-          {/* Grove between buildings */}
-          <SakuraGrove centerPosition={[110, 0, -70]} count={4} radius={12} />
-          
-          {/* Additional decorative trees */}
-          <SakuraTree position={[250, 0, 60]} scale={1.1} />
-          <SakuraTree position={[260, 0, 20]} scale={1.0} />
-          <SakuraTree position={[250, 0, -20]} scale={0.9} />
-          <SakuraTree position={[260, 0, -60]} scale={1.2} />
-        </>
-      )}
-      
-      {/* Interior Zones - Show in exterior and interior mode (not in building-exterior) */}
-      {!isBuildingExterior && (
-        <InteriorZones
-          viewMode={viewMode.viewMode}
-          onZoneSelect={zoneSelection.selectZone}
-          selectedZoneId={zoneSelection.selectedZone?.id}
-        />
-      )}
+      {/* Interior Zones - Show in exterior and interior mode */}
+      <InteriorZones
+        viewMode={viewMode.viewMode}
+        onZoneSelect={zoneSelection.selectZone}
+        selectedZoneId={zoneSelection.selectedZone?.id}
+      />
       
       {/* Interior structure and elements */}
       {isInterior && (
@@ -217,14 +209,12 @@ export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneP
         </>
       )}
       
-      {/* Exterior Elements - trucks, forklifts, cargo (not in building-exterior) */}
-      {!isBuildingExterior && (
-        <ExteriorElements 
-          viewMode={viewMode.viewMode}
-          onShowTrucks={onShowTrucks}
-          onShowTrolleys={onShowTrolleys}
-        />
-      )}
+      {/* Exterior Elements - trucks, forklifts, cargo */}
+      <ExteriorElements 
+        viewMode={viewMode.viewMode}
+        onShowTrucks={onShowTrucks}
+        onShowTrolleys={onShowTrolleys}
+      />
 
       {/* Alert System */}
       {isExterior && (
@@ -235,7 +225,7 @@ export function WarehouseScene({ onShowTrucks, onShowTrolleys }: WarehouseSceneP
       )}
       
       {/* Camera Controls */}
-      {isExteriorType && (
+      {isExterior && (
         <>
           <OrbitControls
             enablePan={true}

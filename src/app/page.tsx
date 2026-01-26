@@ -111,8 +111,8 @@ function MainContent() {
         />
       )}
       
-      {/* Kousuke's UI Controls - Only show in Warehouse views (exterior/interior, not in airport, layout, or building-exterior) */}
-      {viewMode.viewMode !== 'airport' && viewMode.viewMode !== 'layout' && viewMode.viewMode !== 'building-exterior' && (
+      {/* Kousuke's UI Controls - Only show in Warehouse views (exterior/interior, not in airport or layout) */}
+      {viewMode.viewMode !== 'airport' && viewMode.viewMode !== 'layout' && (
         <div className="absolute inset-0 z-50 pointer-events-none">
           {/* Legend - Bottom Left */}
           <div className="absolute bottom-6 left-4 pointer-events-auto z-50">
