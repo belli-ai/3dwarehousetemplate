@@ -42,6 +42,11 @@ next-env.d.ts
 # Dev resources (test artifacts, debug data, experimental scripts)
 dev_resources/
 
+# Cursor conversation logs
+*.md
+!README.md
+!CONTRIBUTING.md
+
 # Three.js specific
 *.glb.backup
 *.gltf.backup

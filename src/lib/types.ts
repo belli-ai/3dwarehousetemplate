@@ -1,110 +1,106 @@
-export type ViewMode = 'airport' | 'exterior' | 'interior' | 'layout'
+// ANA Cargo Terminal - Type Definitions
 
-export type PixelType = 'background' | 'runway' | 'building_yellow' | 'building_red' | 'apron' | 'taxiway' | 'terminal' | 'warehouse' | 'concrete' | 'grass' | 'road' | 'unknown'
+export type Priority = 'standard' | 'express' | 'priority'
 
-export type PixelGrid = {
-  width: number
-  height: number
-  data: PixelType[][]
+export type WarehouseStatus = 'operational' | 'maintenance' | 'full'
+
+export type TruckStatus = 'approaching' | 'unloading' | 'departing'
+
+export type Dimensions = {
+  w: number
+  h: number
+  d: number
 }
 
-export type BoundingBox = {
-  minX: number
-  maxX: number
-  minZ: number
-  maxZ: number
+export type Position3D = {
+  x: number
+  y: number
+  z: number
 }
 
-export type ProblemAlert = {
+// Cargo item - individual package
+export type CargoItem = {
   id: string
-  position: [number, number, number]
-  type: 'delay' | 'problem' | 'warning'
-  severity: 'low' | 'medium' | 'high'
-  message: string
-  zoneId?: string
-  buildingId?: string
-  timestamp: Date
+  description: string
+  weight: number // in kg
+  dimensions: Dimensions // in cm
+  destination: string
+  origin: string
+  priority: Priority
+  handler: string // ANA flight number or truck ID
+  trackingNumber: string
 }
 
-export type ZoneCategory = 'import' | 'export' | 'storage' | 'office' | 'special'
-
-export type RoadType = 'two_way' | 'one_way'
-
-export type LoadingDock = {
+// Shelf inside warehouse
+export type Shelf = {
   id: string
-  position: [number, number, number]
-  width: number
-  height: number
-  hasCanopy: boolean
+  warehouseId: string
+  position: { row: number; level: number }
+  itemCount: number
+  maxWeight: number // in kg
+  currentWeight: number // in kg
+  items: CargoItem[]
 }
 
-export type Floor = {
-  level: number
-  height: number
-  zones: Zone[]
-}
-
-export type Zone = {
-  id: string
-  name: string
-  nameJa?: string
-  position: [number, number, number]
-  size: [number, number, number]
-  color: string
-  category: ZoneCategory
-  floor: number
-  description?: string
-  area?: number
-  handlingCompany?: string
-}
-
-export type Building = {
+// Warehouse building
+export type Warehouse = {
   id: string
   name: string
-  nameJa?: string
-  position: [number, number, number]
-  size: [number, number, number]
-  exterior: {
-    material: 'corrugated_metal' | 'smooth_panel'
-    color: string
-    hasCanopy: boolean
-    loadingDocks: LoadingDock[]
+  code: string // e.g., "NRT-W1"
+  capacity: { 
+    used: number // in cubic meters
+    total: number // in cubic meters
   }
-  interior: {
-    zones: Zone[]
-    floors: Floor[]
-  }
+  temperature: string // e.g., "Ambient (15-25°C)"
+  status: WarehouseStatus
+  currentCargo: CargoItem[]
+  shelves: Shelf[]
+  location: string
 }
 
-export type TrafficArrow = {
+// Truck for delivery
+export type Truck = {
   id: string
-  position: [number, number, number]
-  direction: number
-  type: 'entry' | 'exit' | 'flow'
+  plateNumber: string
+  driver: string
+  company: string
+  origin: string
+  destination: string
+  packages: CargoItem[]
+  arrivalTime: Date
+  departureTime?: Date
+  status: TruckStatus
+  totalWeight: number // in kg
+  // Unloading progress tracking
+  unloadedCount?: number
+  totalToUnload?: number
 }
 
-export type Road = {
+// Package for ULD (simplified cargo item)
+export type Package = {
   id: string
-  path: [number, number][]
-  width: number
-  type: RoadType
-  arrows?: TrafficArrow[]
-  label?: string
+  trackingNumber: string
+  weight: number
+  dimensions: { length: number; width: number; height: number }
+  destination: string
+  handler: string
+  status: string
+  priority: 'normal' | 'high'
 }
 
-export type TruckYard = {
+// Selected object for info panel
+export type SelectedObjectType = 'warehouse' | 'truck' | 'cargo' | 'shelf' | 'uld'
+
+export type SelectedObject = {
+  type: SelectedObjectType
   id: string
-  position: [number, number, number]
-  size: [number, number, number]
-  entryPoints: [number, number][]
-  exitPoints: [number, number][]
-  label?: string
+  position?: [number, number, number]
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  data: Warehouse | Truck | CargoItem | Shelf | any
 }
 
-export type CargoGate = {
-  id: string
-  position: [number, number, number]
-  lanes: number
-  width: number
-  label?: string
+// Animation state
+export type TruckAnimationState = {
+  phase: 'approaching' | 'parking' | 'unloading' | 'departing' | 'waiting'
+  progress: number // 0 to 1
 }
